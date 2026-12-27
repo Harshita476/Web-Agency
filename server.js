@@ -11,6 +11,8 @@ const db = new DatabaseSync(process.env.DB_FILE || path.join(__dirname, 'data.db
 db.exec(`CREATE TABLE IF NOT EXISTS enquiries(id INTEGER PRIMARY KEY, name TEXT, email TEXT,
   service TEXT, message TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP)`);
 
+const cafeApi = require('./cafe')(db);
+
 const send = (res, code, body, type = 'application/json') => {
   res.writeHead(code, { 'Content-Type': type + '; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
@@ -74,13 +76,14 @@ http.createServer(async (req, res) => {
     const clip = req.method === 'GET' && url.match(/^\/videos\/([\w-]+\.mp4)$/);
     if (clip) return video(req, res, clip[1]);
     // Clearledger prototype and case study in public/
-    const work = req.method === 'GET' && url.match(/^\/((?:clearledger|tasklane|imli)(?:-case-study)?|bloom-case-study)\/((?:screens\/)?[\w-]+\.(html|png))$/);
+    const work = req.method === 'GET' && url.match(/^\/((?:clearledger|tasklane|imli)(?:-case-study)?|bloom-case-study|cafe)\/((?:screens\/)?[\w-]+\.(html|png))$/);
     if (work) {
       const file = path.join(__dirname, 'public', work[1], work[2]);
       if (!fs.existsSync(file)) return send(res, 404, { error: 'Not found' });
       res.writeHead(200, { 'Content-Type': work[3] === 'png' ? 'image/png' : 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
       return pipeline(fs.createReadStream(file), res, () => {});
     }
+    if (url.startsWith('/api/cafe/')) return await cafeApi(req, res);
     if (req.method === 'POST' && url === '/api/enquiries') return await create(req, res);
     if (url === '/admin' || url.startsWith('/api/')) {
       if (!isAdmin(req)) {

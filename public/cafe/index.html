@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imli &amp; Oak café</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--wall:#F4E4CF;--paper:#FFF8EC;--ink:#3D261C;--mute:#765A4A;--leaf:#8E3B2E;--leaf2:#F1DCC0;--sun:#E9A23B;--chilli:#A8322A;--line:#E6CDAE;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;padding-bottom:80px}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(34px,6vw,62px);margin-bottom:14px}
+h2{font-size:26px;margin:36px 0 14px}
+h3{font-size:19px}
+a{color:var(--leaf)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}main:focus{outline:0}
+header{display:flex;align-items:center;gap:20px;padding:12px max(18px,calc(50% - 540px));background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font:400 22px 'Young Serif',Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;white-space:nowrap}
+nav a.on{border-color:var(--sun);font-weight:700}
+main{max-width:1116px;margin:auto;padding:28px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:2px solid var(--leaf);border-radius:8px;background:var(--leaf);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--leaf)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.side{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.mute{color:var(--mute)}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[disabled]{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:500;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+input[type=checkbox],input[type=radio]{display:inline;width:18px;height:18px;min-height:0;margin:0 8px 0 0;accent-color:var(--leaf);vertical-align:-3px}
+.err{color:var(--chilli);font-weight:700;margin:8px 0}
+.dish{display:flex;gap:14px;text-align:left;width:100%;cursor:pointer;align-items:center}
+.dish svg{width:84px;height:84px;flex:none}
+.dish.out{opacity:.5;cursor:not-allowed}
+.veg{display:inline-block;width:12px;height:12px;border:2px solid #217a3c;background:radial-gradient(#217a3c 45%,transparent 50%);margin-right:6px}
+.veg.no{border-color:var(--chilli);background:radial-gradient(var(--chilli) 45%,transparent 50%)}
+.plan{width:100%;height:auto;background:#E7E2D3;border-radius:16px;border:8px solid var(--leaf)}
+.plan .t{cursor:pointer}.plan .t circle,.plan .t rect{fill:var(--paper);stroke:var(--leaf);stroke-width:3}
+.plan .t.busy{cursor:not-allowed}.plan .t.busy circle,.plan .t.busy rect{fill:#b9b4a6;stroke:#8d887b}
+.plan .t.sel circle,.plan .t.sel rect{fill:var(--sun);stroke:var(--ink)}
+.plan text{font:700 15px Figtree,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.steps{list-style:none;display:flex;gap:6px;margin:0 0 20px}
+.steps li{flex:1;border-top:5px solid var(--line);padding-top:6px;font-size:14px;color:var(--mute)}
+.steps li.done{border-color:var(--leaf);color:var(--ink);font-weight:700}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.total{font-weight:700;font-size:20px;border:0}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stamp{width:48px;height:48px;border-radius:50%;border:2px dashed var(--leaf);display:grid;place-items:center}
+.stamp.on{background:var(--sun);border-style:solid;border-color:var(--ink)}
+dialog{margin:auto;width:min(520px,94vw);max-height:90vh;border:0;border-radius:16px;padding:22px;color:var(--ink)}
+dialog::backdrop{background:#3d261cb0}
+fieldset{border:0;margin:16px 0}legend{font-weight:700;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;z-index:20;max-width:90vw}
+#toast:empty{display:none}
+footer{max-width:1116px;margin:40px auto 0;padding:20px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+/* cozy evening layer */
+body{background:radial-gradient(60% 40% at 85% 0,#FBD59A99,transparent 70%),radial-gradient(50% 45% at 0 55%,#F2BFA055,transparent 70%),var(--wall);background-attachment:fixed}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;background:radial-gradient(circle at 50% 13px,#FFF1C2 0 3px,#F6B94A 4px 5px,#F6B94A55 6px,transparent 11px) 0 0/54px 22px repeat-x,radial-gradient(34px 9px at 50% -2px,transparent 80%,#6B4A35 86%,transparent 100%) 27px 0/54px 22px repeat-x}
+main{padding-top:40px}
+.box{border-radius:22px;box-shadow:0 10px 24px -16px #6B3A1E88}
+.btn{border-radius:99px}
+input,select,textarea{border-radius:14px}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf)}
+.dish svg{background:radial-gradient(circle,#F6DDB6 55%,transparent 71%);border-radius:50%}
+.dish:not(.out):hover{border-color:var(--sun);box-shadow:0 12px 28px -14px #C9791F99}
+h1{font-size:clamp(34px,4.8vw,54px)}
+dialog{background:var(--paper);border-radius:28px}
+footer{border-top:2px dashed var(--line)}
+.plan{background:#C99668 repeating-linear-gradient(90deg,transparent 0 46px,#8A5A3833 46px 48px);border:10px solid #6B4330;border-radius:30px;box-shadow:0 18px 36px -20px #4A2714}
+.plan .t circle,.plan .t rect{fill:#FFF3DA;stroke:#7A4A2E;stroke-width:4;filter:drop-shadow(0 0 9px #FFE3A0)}
+.plan .t.busy circle,.plan .t.busy rect{fill:#A98567;stroke:#7D5C45;filter:none}
+.plan .t.sel circle,.plan .t.sel rect{fill:var(--sun);stroke:var(--ink)}
+@media(max-width:800px){
+.two,.side,.kan{grid-template-columns:1fr}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);justify-content:space-around;gap:0;z-index:9}
+nav a{padding:14px 6px;font-size:14px}.wide{display:none}
+}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">Imli &amp; Oak</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#book">Book</a><a href="#events" class="wide">Events</a><a href="#cart">Cart <b id="count"></b></a><a href="#me">My visits</a></nav></header>
+<main id="app" tabindex="-1"></main>
+<footer>Imli &amp; Oak is a concept café by Visible WebStudio. No food is served and nothing is charged, so please use a made-up name and number.
+<div class="row"><a href="#visit">Visit us</a><a href="#story">Our story</a><a href="#events">Events</a><a href="#staff">Staff login</a></div></footer>
+<dialog id="dlg" aria-label="Customise dish"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const TABLES=[[1,95,90,2],[2,245,75,2],[3,500,80,4],[4,95,230,4],[5,515,225,2],[6,110,355,6],[7,305,365,4],[8,495,355,6]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const ist=(n=0)=>new Date(Date.now()+19800000+n*864e5).toISOString();
+const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const toast=m=>{const t=$('#toast');t.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>t.textContent='',3200)};
+const keep=(k,v,s)=>{try{(s||localStorage).setItem(k,JSON.stringify(v))}catch(e){}};
+const read=(k,d,s)=>{try{return JSON.parse((s||localStorage).getItem(k))??d}catch(e){return d}};
+let token=read('imli-token');
+if(!token){token=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');keep('imli-token',token)}
+let cart=read('imli-cart',[]),pass='';try{pass=read('imli-staff','',sessionStorage)}catch(e){}
+let info=null,F={cat:'All',veg:false,q:''},B={date:ist(1).slice(0,10),time:'',guests:2,table:0},D=null,err='',who={name:'',phone:''},shown='',seq=0;
+
+async function api(path,data){
+  const opt={headers:{}};
+  if(data){opt.method='POST';opt.headers['Content-Type']='application/json';opt.body=JSON.stringify(data)}
+  if(path.startsWith('staff'))opt.headers['x-staff']=encodeURIComponent(pass);
+  let r,d;
+  try{r=await fetch('/api/cafe/'+path,opt);d=await r.json()}catch(e){throw new Error('Could not reach the café. Check your connection and try again.')}
+  if(!r.ok){const e=new Error(d.error);e.status=r.status;throw e}
+  return d;
+}
+const mine=()=>api('mine',{token});
+const dish=id=>info.menu.find(m=>m.id===id);
+/* cart lines hold choices only; names and prices come from the server's menu */
+const priced=l=>{const m=dish(l.id);return {name:m.name,price:m.price+m.sizes[l.size][1]+l.adds.reduce((a,i)=>a+m.adds[i][1],0),extra:[m.sizes[l.size][0],...l.adds.map(i=>m.adds[i][0]),m.spice[l.spice]].filter(Boolean).join(', ')}};
+const count=()=>$('#count').textContent=cart.reduce((a,l)=>a+l.qty,0)||'';
+const addLine=l=>{const k=x=>[x.id,x.size,x.spice,...[...x.adds].sort()].join(),same=cart.find(x=>k(x)===k(l));same?same.qty=Math.min(10,same.qty+l.qty):cart.push({...l})};
+const STAGES=['Received','Preparing','Ready','Collected'];
+const art=m=>{const c=m.col;const s={
+cup:`<path d="M24 38h42l-5 32q-1 6-8 6H37q-7 0-8-6z" fill="#fff" stroke="#33231C" stroke-width="3"/><ellipse cx="45" cy="38" rx="21" ry="6" fill="${c}" stroke="#33231C" stroke-width="3"/><path d="M38 28q-6-8 2-16M52 28q-6-8 2-16" fill="none" stroke="#6E625B" stroke-width="3" stroke-linecap="round"/>`,
+glass:`<path d="M30 20h40l-6 62H36z" fill="#fff" stroke="#33231C" stroke-width="3"/><path d="M33 38h34l-5 41H38z" fill="${c}"/><path d="M55 40L72 8" stroke="#14534A" stroke-width="5"/>`,
+bowl:`<path d="M12 46h76q-4 32-38 32T12 46z" fill="#A4533A"/><ellipse cx="50" cy="46" rx="38" ry="14" fill="${c}" stroke="#A4533A" stroke-width="4"/><path d="M40 43q8-8 14 0" fill="none" stroke="#217a3c" stroke-width="5"/>`,
+plate:`<circle cx="50" cy="50" r="40" fill="#fff" stroke="#A4533A" stroke-width="4"/><circle cx="50" cy="50" r="29" fill="none" stroke="#F1DCC0" stroke-width="3"/><circle cx="40" cy="45" r="14" fill="${c}"/><circle cx="61" cy="52" r="13" fill="${c}"/><circle cx="46" cy="64" r="10" fill="${c}"/><path d="M50 34q10-6 15 3" fill="none" stroke="#217a3c" stroke-width="5"/>`};
+return `<svg viewBox="0 0 100 100" aria-hidden="true">${s[m.art]}</svg>`};
+
+
+const plan=(taken,guests,sel)=>`<svg class="plan" viewBox="0 0 600 440" role="group" aria-label="Courtyard table plan">
+<circle cx="300" cy="200" r="82" fill="#4F6B3A" opacity=".25"/><circle cx="270" cy="180" r="52" fill="#4F6B3A" opacity=".6"/><circle cx="335" cy="195" r="58" fill="#4F6B3A" opacity=".6"/><circle cx="300" cy="235" r="46" fill="#4F6B3A" opacity=".6"/><circle cx="300" cy="208" r="14" fill="#33231C"/>
+<g fill="#FFD36B" style="filter:drop-shadow(0 0 6px #FFE9A8)"><circle cx="252" cy="182" r="6"/><circle cx="345" cy="170" r="6"/><circle cx="330" cy="248" r="6"/><circle cx="287" cy="140" r="6"/></g><text x="300" y="305">Tamarind tree</text><text x="300" y="428">Entrance</text><text x="390" y="35">Kitchen window</text>
+${TABLES.map(([n,x,y,s])=>{const no=taken.includes(n)||s<guests;return `<g class="t ${no?'busy':''} ${sel===n?'sel':''}" data-act="table" data-id="${n}" tabindex="${no?-1:0}" role="button" aria-disabled="${no}" aria-pressed="${sel===n}" aria-label="Table ${n}, ${s} seats${no?', unavailable':''}">${s>4?`<rect x="${x-55}" y="${y-30}" width="110" height="60" rx="12"/>`:`<circle cx="${x}" cy="${y}" r="${s>2?40:30}"/>`}<text x="${x}" y="${y+1}">T${n}</text><text x="${x}" y="${y+17}">${s} seats</text></g>`}).join('')}</svg>`;
+
+
+const still=svg=>svg.replace(/data-act="table"/g,'').replace(/tabindex="0"/g,'tabindex="-1"');
+const dishCard=m=>{const out=info.out.includes(m.id);return `<button class="box dish ${out?'out':''}" data-act="dish" data-id="${m.id}" ${out?'disabled':''}>${art(m)}<span><span class="veg ${m.veg?'':'no'}" title="${m.veg?'Vegetarian':'Non-vegetarian'}"></span><b>${m.name}</b><br><span class="mute">${m.desc}</span><br><b>${rs(m.price)}</b>${out?' · Sold out today':''}</span></button>`};
+const menuList=()=>{const l=info.menu.filter(m=>(F.cat==='All'||m.cat===F.cat)&&(!F.veg||m.veg)&&(m.name+m.desc).toLowerCase().includes(F.q.toLowerCase()));return l.length?l.map(dishCard).join(''):'<p>No dishes match. Clear the search or pick another section.</p>'};
+const eventCards=seats=>`<div class="cards">${info.events.map(e=>{const n=seats.filter(k=>k===e.key).length;return `<div class="box"><h3>${e.name}</h3><p class="mute">${nice(e.date)} at ${e.time}<br>${rs(e.price)} a seat · ${e.left} seats left</p>${n?`<p><b>You have ${n} seat${n>1?'s':''}.</b></p>`:''}<p class="row"><button class="btn small" data-act="rsvp" data-id="${e.key}" ${n>=4||!e.left?'disabled':''}>Reserve a seat</button>${n?`<button class="btn alt small" data-act="release" data-id="${e.key}">Release seats</button>`:''}</p></div>`}).join('')}</div>`;
+const input=(n,label,extra='')=>`<label>${label}<input name="${n}" value="${esc(who[n])}" ${extra}></label>`;
+
+const V={
+home:async()=>{const [t,m]=await Promise.all([api(`tables?date=${ist(1).slice(0,10)}&slot=20:00`),mine()]);return `<div class="two"><div><h1>Pull up a chair under the tamarind tree</h1><p class="mute">Slow chai, warm plates and lamps after dark. Open every day, 8:30 am to 11 pm.</p><p class="row" style="margin-top:20px"><a class="btn" href="#book">Book a table</a><a class="btn alt" href="#menu">Order from the menu</a></p></div><div><a href="#book" aria-label="Choose a table">${still(plan(t.taken,1,0))}</a><p class="mute">Tables free tomorrow at 8 pm are lit.</p></div></div><h2>From the kitchen today</h2><div class="cards">${['dosa','tikka','cooler'].map(i=>dishCard(dish(i))).join('')}</div><h2>Coming up</h2>${eventCards(m.seats)}`},
+menu:async()=>`<h1>Menu</h1><label>Search dishes<input id="q" type="search" value="${esc(F.q)}" placeholder="Try paneer or jaggery"></label><div class="row">${['All',...new Set(info.menu.map(m=>m.cat))].map(c=>`<button class="chip" data-act="cat" data-id="${c}" aria-pressed="${F.cat===c}">${c}</button>`).join('')}<label style="margin:0"><input type="checkbox" id="vegonly" ${F.veg?'checked':''}>Vegetarian only</label></div><div class="cards" id="list" style="margin-top:18px">${menuList()}</div>`,
+cart:async()=>{if(!cart.length)return `<h1>Your cart is empty</h1><p>Pick a few dishes and they'll appear here.</p><p style="margin-top:16px"><a class="btn" href="#menu">See the menu</a></p>`;
+const s=cart.reduce((a,l)=>a+priced(l).price*l.qty,0),tax=Math.round(s*.05);return `<h1>Your order</h1><div class="side"><div class="box">${cart.map((l,i)=>{const p=priced(l);return `<div class="line"><span><b>${p.name}</b><br><span class="mute">${p.extra}</span></span><span class="row"><button class="btn alt small" data-act="qty" data-id="${i}:-1" aria-label="One less ${p.name}">−</button>${l.qty}<button class="btn alt small" data-act="qty" data-id="${i}:1" aria-label="One more ${p.name}">+</button><b>${rs(p.price*l.qty)}</b></span></div>`}).join('')}<div class="line"><span>GST (5%)</span><span>${rs(tax)}</span></div><div class="line total"><span>Total</span><span>${rs(s+tax)}</span></div></div>
+<form class="box" id="checkout" novalidate><h3>Checkout</h3><fieldset><legend>How will you eat?</legend><label><input type="radio" name="mode" value="Pickup" checked>Pick up at the counter</label><label><input type="radio" name="mode" value="Dine in">I'm at a table</label></fieldset>${input('name','Name','autocomplete="name" maxlength="60"')}${input('phone','Mobile number','inputmode="numeric" maxlength="10" placeholder="10 digits"')}<label>Table number (dine in only)<input name="table" inputmode="numeric" maxlength="1"></label><fieldset><legend>Pay</legend><label><input type="radio" name="pay" value="UPI" checked>UPI (simulated)</label><label><input type="radio" name="pay" value="At counter">At the counter</label></fieldset><p class="err" role="alert">${esc(err)}</p><button class="btn" style="width:100%">Place order</button></form></div>`},
+track:async id=>{const o=(await mine()).orders.find(o=>o.id===+id);if(!o)return V.me();const n=STAGES.indexOf(o.status);return `<h1>Order #${o.id}</h1><ol class="steps">${STAGES.map((s,i)=>`<li class="${i<=n?'done':''}">${s}</li>`).join('')}</ol><div class="box"><h3>${['The kitchen has your order.','Your food is being cooked.',o.mode==='Pickup'?'Ready at the counter.':'On its way to your table.','Enjoy your meal.'][n]}</h3><p class="mute">${o.mode}${o.table_no?', table '+o.table_no:''} · ${o.pay}</p>${o.items.map(l=>`<div class="line"><span>${l.qty} × ${l.name}<br><span class="mute">${esc(l.extra)}</span></span><span>${rs(l.price*l.qty)}</span></div>`).join('')}<div class="line total"><span>Total with GST</span><span>${rs(o.total)}</span></div></div><p class="mute" style="margin-top:12px">This page updates by itself.</p>`},
+book:async()=>{const today=ist().slice(0,10),now=ist().slice(11,16),taken=B.time?(await api(`tables?date=${B.date}&slot=${B.time}`)).taken:[];if(taken.includes(B.table))B.table=0;return `<h1>Book a table</h1><div class="two"><div><label>Date<input type="date" id="date" value="${B.date}" min="${today}" max="${ist(30).slice(0,10)}"></label><label>Guests<select id="guests">${[1,2,3,4,5,6].map(n=>`<option ${B.guests===n?'selected':''}>${n}</option>`).join('')}</select></label><p><b>Time</b></p><div class="row">${info.slots.map(t=>`<button class="chip" data-act="time" data-id="${t}" aria-pressed="${B.time===t}" ${B.date===today&&t<=now?'disabled':''}>${t}</button>`).join('')}</div>
+${B.table?`<form id="bookform" class="box" style="margin-top:20px" novalidate><h3>Table ${B.table} at ${B.time}, ${nice(B.date)}</h3>${input('name','Name','autocomplete="name" maxlength="60"')}${input('phone','Mobile number','inputmode="numeric" maxlength="10"')}<label>Anything we should know?<textarea name="note" rows="2" maxlength="200"></textarea></label><p class="err" role="alert">${esc(err)}</p><button class="btn">Confirm booking</button></form>`:''}</div><div>${B.time?plan(taken,B.guests,B.table)+'<p class="mute">Lit tables are free. Dim ones are taken or too small for your group.</p>':'<div class="box">Choose a time to see which tables are free.</div>'}</div></div>`},
+booked:async id=>{const b=(await mine()).bookings.find(b=>b.id===+id);if(!b)return V.me();return `<h1>Your table is booked</h1><div class="box"><h3>Table ${b.table_no}, ${nice(b.day)} at ${b.slot}</h3><p>${b.guests} guests, booked for ${esc(b.name)}. Booking code IM${b.id}.</p>${b.note?`<p class="mute">Note: ${esc(b.note)}</p>`:''}</div><p class="row" style="margin-top:16px"><a class="btn" href="#menu">Pre-order food</a><a class="btn alt" href="#me">Manage booking</a></p>`},
+events:async()=>`<h1>Events in the courtyard</h1><p class="mute">Up to four seats per guest. Pay when you arrive.</p><br>${eventCards((await mine()).seats)}`,
+story:async()=>`<div class="two"><div><h1>It started with one tree</h1><p>Imli &amp; Oak is an imagined café: a family courtyard, a tamarind tree older than the house, and oak tables set around it.</p><h2>How we cook</h2><p>Millets and vegetables from nearby farms, chutneys ground each morning, and bread baked in the wood oven.</p><h2>The courtyard</h2><p>Shade all afternoon, lamps after dark, and room for a six-seat family table.</p></div>${still(plan([],1,0))}</div>`,
+visit:async()=>`<h1>Visit us</h1><div class="box"><div class="line"><b>Every day</b><span>8:30 am to 11 pm</span></div><div class="line"><b>Kitchen closes</b><span>10:15 pm</span></div><div class="line"><b>Address</b><span>12 Sample Lane, Your City</span></div><div class="line"><b>Parking</b><span>Six cars, plus two-wheelers</span></div></div>`,
+me:async()=>{const m=await mine(),stamps=Math.min(8,m.orders.filter(o=>o.status==='Collected').length);return `<h1>My visits</h1><div class="box"><h3>Chai stamp card</h3><p class="mute">${stamps>=8?'Your next chai is on us. Show this card at the counter.':`${8-stamps} more collected orders for a free chai.`}</p><div class="row">${Array.from({length:8},(_,i)=>`<span class="stamp ${i<stamps?'on':''}">${i+1}</span>`).join('')}</div></div>
+<h2>Bookings</h2>${m.bookings.map(b=>`<div class="line"><span>${nice(b.day)} ${b.slot}, table ${b.table_no}, ${b.guests} guests<br><b>${b.status}</b></span>${b.status==='Booked'?`<button class="btn alt small" data-act="cancel" data-id="${b.id}">Cancel booking</button>`:''}</div>`).join('')||'<p>No bookings yet. <a href="#book">Book a table</a>.</p>'}
+<h2>Orders</h2>${m.orders.map(o=>`<div class="line"><span>#${o.id}, ${rs(o.total)}<br><b>${o.status}</b></span><a class="btn alt small" href="#track/${o.id}">Track</a></div>`).join('')||'<p>No orders yet. <a href="#menu">See the menu</a>.</p>'}`},
+staff:async()=>{
+const login=m=>`<h1>Staff login</h1><form id="login" class="box" style="max-width:420px"><label>Password<input type="password" name="password" autocomplete="current-password" required></label><p class="err" role="alert">${esc(m)}</p><button class="btn">Log in</button></form>`;
+if(!pass)return login(err);
+let d;try{d=await api('staff')}catch(e){if(e.status!==401)throw e;pass='';keep('imli-staff','',sessionStorage);return login(e.message)}
+return `<div class="row between"><h1>Staff view</h1><button class="btn alt small" data-act="logout">Log out</button></div><h2>Kitchen orders</h2><div class="kan">${STAGES.slice(0,3).map((s,i)=>`<div class="box"><h3>${s}</h3>${d.orders.filter(o=>o.status===s).map(o=>`<div class="line"><span><b>#${o.id}</b> ${o.mode}${o.table_no?' T'+o.table_no:''}<br>${esc(o.name)}<br>${o.items.map(l=>l.qty+' × '+l.name+' <span class="mute">('+esc(l.extra)+')</span>').join('<br>')}</span><button class="btn small" data-act="next" data-id="${o.id}">${['Start cooking','Mark ready','Mark collected'][i]}</button></div>`).join('')||'<p class="mute">No orders here.</p>'}</div>`).join('')}</div>
+<h2>Table bookings</h2><div class="box">${d.bookings.sort((a,b)=>(a.day+a.slot).localeCompare(b.day+b.slot)).map(b=>`<div class="line"><span>${nice(b.day)} ${b.slot}, T${b.table_no}<br>${esc(b.name)}, ${b.guests} guests, ${esc(b.phone)}${b.note?'<br>'+esc(b.note):''}</span><button class="btn small" data-act="seat" data-id="${b.id}">Seat guests</button></div>`).join('')||'<p class="mute">No upcoming bookings.</p>'}</div>
+<h2>Dish availability</h2><div class="row">${info.menu.map(m=>`<button class="chip" data-act="stock" data-id="${m.id}" aria-pressed="${info.out.includes(m.id)}">${m.name}${info.out.includes(m.id)?': sold out':''}</button>`).join('')}</div>`}
+};
+const route=()=>{const [v,id]=(location.hash.slice(1)||'home').split('/');return {view:Object.hasOwn(V,v)?v:'home',id}};
+/* quiet: a background refresh, which only redraws when something changed */
+async function render({top,quiet}={}){
+  const {view,id}=route(),n=++seq;
+  try{
+    const fresh=await api('menu');info=fresh;
+    cart=cart.filter(l=>dish(l.id));
+    const html=await V[view](id);
+    if(n!==seq||(quiet&&html===shown))return;
+    shown=html;$('#app').innerHTML=html;
+  }catch(e){
+    if(quiet||n!==seq)return;
+    shown='';$('#app').innerHTML=`<h1>The café didn't answer</h1><p>${esc(e.message)}</p><p style="margin-top:16px"><button class="btn" data-act="retry">Try again</button></p>`;
+  }
+  count();
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+view));
+  if(top)scrollTo(0,0);
+}
+function sheet(){
+  const m=D.m,p=priced(D.line);
+  const opt=(a,v,label,on)=>`<button type="button" class="chip" data-act="${a}" data-id="${v}" aria-pressed="${on}">${label}</button>`;
+  const set=(title,html)=>`<fieldset><legend>${title}</legend><div class="row">${html}</div></fieldset>`;
+  $('#dlg').innerHTML=`<div class="row between"><h3>${m.name}</h3><button class="btn alt small" data-act="close">Close</button></div><div style="text-align:center">${art(m).replace('<svg','<svg width="140"')}</div><p>${m.desc}</p>${set('Size',m.sizes.map((s,i)=>opt('size',i,s[0]+(s[1]?' +'+rs(s[1]):''),D.line.size===i)).join(''))}${set('Add-ons',m.adds.map((s,i)=>opt('add',i,s[0]+' +'+rs(s[1]),D.line.adds.includes(i))).join(''))}${m.spice.length?set('Spice',m.spice.map((s,i)=>opt('spice',i,s,D.line.spice===i)).join('')):''}<div class="row between"><span class="row">${opt('dq',-1,'−',false)}<b>${D.line.qty}</b>${opt('dq',1,'+',false)}</span><button class="btn" data-act="addcart">Add ${rs(p.price*D.line.qty)} to cart</button></div>`;
+}
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+  const a=el.dataset.act,id=el.dataset.id,n=+id;
+  if(a==='dish'){D={m:dish(id),line:{id,size:0,adds:[],spice:dish(id).spice.length?1:0,qty:1}};sheet();$('#dlg').showModal();return}
+  if(a==='close'){$('#dlg').close();return}
+  if(['size','spice','add','dq'].includes(a)){const l=D.line;
+    if(a==='add')l.adds=l.adds.includes(n)?l.adds.filter(x=>x!==n):[...l.adds,n];else if(a==='dq')l.qty=Math.min(10,Math.max(1,l.qty+n));else l[a]=n;
+    sheet();$(`#dlg [data-act="${a}"][data-id="${id}"]`).focus();return}
+  try{
+    if(a==='addcart'){addLine(D.line);$('#dlg').close();toast(D.m.name+' added to cart')}
+    if(a==='cat')F.cat=id;
+    if(a==='qty'){const [i,d]=id.split(':').map(Number);cart[i].qty=Math.min(10,cart[i].qty+d);if(cart[i].qty<1)cart.splice(i,1)}
+    if(a==='time'){B.time=id;B.table=0;err=''}
+    if(a==='table'){B.table=n;err=''}
+    if(['rsvp','release','cancel','next','seat','stock'].includes(a)){
+      el.disabled=true;
+      if(a==='rsvp'){await api('seats',{token,event:id});toast('Seat reserved')}
+      if(a==='release'){await api('release',{token,event:id});toast('Seats released')}
+      if(a==='cancel'){await api('cancel',{token,id:n});toast('Booking cancelled')}
+      if(a==='next')await api('staff/order',{id:n});
+      if(a==='seat')await api('staff/seat',{id:n});
+      if(a==='stock')await api('staff/soldout',{dish:id,out:!info.out.includes(id)});
+    }
+    if(a==='logout'){pass='';err='';keep('imli-staff','',sessionStorage)}
+  }catch(x){toast(x.message)}
+  keep('imli-cart',cart);render();
+});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('g[data-act]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('input',e=>{if(e.target.name in who)who[e.target.name]=e.target.value;if(e.target.id==='q'){F.q=e.target.value;$('#list').innerHTML=menuList()}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='vegonly'){F.veg=t.checked;$('#list').innerHTML=menuList()}
+  if(t.id==='date'&&t.value&&t.value>=t.min&&t.value<=t.max){B.date=t.value;B.time='';B.table=0;render()}
+  if(t.id==='guests'){B.guests=+t.value;B.table=0;render()}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),btn=f.querySelector('button.btn');
+  if(f.id==='login'){pass=d.password;keep('imli-staff',pass,sessionStorage);err='';return render()}
+  btn.disabled=true;f.querySelector('.err').textContent='';
+  try{
+    if(f.id==='checkout'){const r=await api('orders',{...d,token,items:cart});cart=[];keep('imli-cart',cart);location.hash='track/'+r.id}
+    else{const r=await api('bookings',{...d,token,date:B.date,slot:B.time,table:B.table,guests:B.guests});B.table=0;location.hash='booked/'+r.id}
+  }catch(x){f.querySelector('.err').textContent=x.message;btn.disabled=false}
+});
+addEventListener('hashchange',()=>{err='';if($('#dlg').open)$('#dlg').close();render({top:true});$('#app').focus({preventScroll:true})});
+setInterval(()=>{const v=route().view;if((v==='track'||(v==='staff'&&pass))&&!document.hidden&&!$('#dlg').open)render({quiet:true})},5000);
+$('#app').innerHTML='<p>Opening the café…</p>';
+render();
+</script>
+</body>
+</html>
