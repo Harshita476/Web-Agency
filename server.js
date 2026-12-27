@@ -73,6 +73,14 @@ http.createServer(async (req, res) => {
     if (req.method === 'GET' && url === '/') return page(res, 'public/index.html');
     const clip = req.method === 'GET' && url.match(/^\/videos\/([\w-]+\.mp4)$/);
     if (clip) return video(req, res, clip[1]);
+    // Clearledger prototype and case study in public/
+    const work = req.method === 'GET' && url.match(/^\/(clearledger(?:-case-study)?)\/((?:screens\/)?[\w-]+\.(html|png))$/);
+    if (work) {
+      const file = path.join(__dirname, 'public', work[1], work[2]);
+      if (!fs.existsSync(file)) return send(res, 404, { error: 'Not found' });
+      res.writeHead(200, { 'Content-Type': work[3] === 'png' ? 'image/png' : 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
+      return pipeline(fs.createReadStream(file), res, () => {});
+    }
     if (req.method === 'POST' && url === '/api/enquiries') return await create(req, res);
     if (url === '/admin' || url.startsWith('/api/')) {
       if (!isAdmin(req)) {
