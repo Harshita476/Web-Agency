@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiries</title>
+<style>body{font:15px/1.6 system-ui;max-width:680px;margin:40px auto;padding:0 20px}article{border-top:1px solid #ccc;padding:16px 0}p{white-space:pre-wrap}</style>
+<h1>Enquiries</h1><div id="list">Loading…</div>
+<script>
+async function load(){
+  const rows=await (await fetch('/api/enquiries')).json();
+  list.textContent=rows.length?'':'No enquiries yet. New ones from the contact form appear here.';
+  for(const r of rows){
+    const a=document.createElement('article');
+    const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;a.append(e);return e};
+    add('strong',`${r.name} (${r.email})`);add('div',`${r.service}, ${r.created} UTC`);add('p',r.message);
+    add('button','Delete').onclick=async()=>{if(confirm('Delete this enquiry?')){await fetch('/api/enquiries/'+r.id,{method:'DELETE',headers:{'x-admin':'1'}});load()}};
+    list.append(a);
+  }
+}
+load();
+</script>
