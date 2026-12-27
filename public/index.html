@@ -60,6 +60,40 @@ input,select,textarea,button{font:inherit;color:var(--ink)}
 input,select,textarea{background:var(--bg);border:1px solid var(--mute);border-radius:12px;padding:11px 14px;width:100%}
 button.btn{background:transparent;cursor:pointer}button.btn:hover{background:var(--ink);color:var(--bg)}
 .hp{position:absolute;left:-9999px;width:1px}
+/* Projects */
+.work .lead{color:var(--mute);margin:-18px auto 36px;max-width:46ch}
+[hidden]{display:none!important}
+.show{position:relative;height:480px;text-align:left}
+.tile{position:absolute;overflow:hidden;border-radius:20px;border:1px solid #3a3a3a;background:#000 center/cover no-repeat;color:#fff;transition:left .5s,top .5s,width .5s,height .5s}
+.s0{left:0;top:0;width:calc(68% - 8px);height:480px}
+.s1,.s2,.s3{left:calc(68% + 8px);width:calc(32% - 8px);height:149px}
+.s1{top:0}.s2{top:165px}.s3{top:331px}
+.big,.small,.card{display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-align:left}
+.big{height:100%;padding:28px}
+.small{width:100%;height:100%;padding:16px 18px;border:0;background:transparent;cursor:pointer}
+.tile .small{color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.tag{border:1px solid #5a5a5a;border-radius:99px;padding:2px 14px}
+.name{display:block;font:700 clamp(26px,4.5vw,44px)/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:8px}
+.small .name{font-size:clamp(14px,2.6vw,18px);margin:0;letter-spacing:-.01em}
+.note{display:block;font-size:14px;color:#b5b5b5}
+.view{display:inline-block;margin-top:16px;padding:10px 26px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:500}
+.view[aria-disabled]{opacity:.55}
+.tile :focus-visible{outline-offset:-4px;outline-color:#8c96ff}
+.deck{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:610px;overflow:hidden;touch-action:pan-y}
+.card{position:absolute;top:40px;left:calc(50% - 135px);width:270px;height:390px;padding:26px;border-radius:20px;border:1px solid #3a3a3a;box-shadow:0 12px 32px rgba(0,0,0,.28);background:#000 center/cover no-repeat;transform-origin:50% 1045px;cursor:pointer;user-select:none;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s,width .6s,height .6s,left .6s,top .6s}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border-radius:inherit}
+.card.playing>.row,.card.playing>.info{position:relative}
+.card.playing .go{display:none}
+.card.has-video.playing>.row,.card.has-video.playing>.info{visibility:hidden}
+.bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:#8c96ff}
+.close{position:absolute;z-index:40;padding:8px 18px;border-radius:99px;border:1px solid var(--ink);background:var(--bg);font-size:14px;cursor:pointer}
+button.card{color:#fff}
+.card .name{font-size:30px}
+.card .go{display:block;margin-top:16px;border-top:1px solid #333;padding-top:16px;font-size:15px;font-weight:500}
+.arrows{display:flex;justify-content:center;gap:12px}
+.arrows button{width:46px;height:46px;border-radius:99px;border:1px solid var(--ink);background:transparent;cursor:pointer}
+@media(max-width:640px){.show{height:486px}.s0{width:100%;height:340px}.big{padding:22px}.s1,.s2,.s3{top:356px;height:130px;width:calc(33.333% - 8px)}.s1{left:0}.s2{left:calc(33.333% + 4px)}.s3{left:calc(66.667% + 8px)}.small{padding:12px}}
 </style>
 </head>
 <body>
@@ -79,6 +113,9 @@ button.btn{background:transparent;cursor:pointer}button.btn:hover{background:var
 <main>
 <section class="intro" id="top"><h1><span style="--d:0.20s">We</span> <span style="--d:0.32s">make</span> <span style="--d:0.44s">websites</span> <span style="--d:0.56s">that</span> <span style="--d:0.68s">get</span> <span style="--d:0.80s">you</span> <span style="--d:0.92s">seen.</span> </h1><p class="sub">Web design, web development and SaaS motion animation.</p><a class="btn sub" href="#contact">Start a project</a></section>
 <section class="rv"><h2 class="px">What we make</h2><details name="s"><summary>Web design</summary><p>Layouts and interaction shaped around your content, on every screen.</p></details><details name="s"><summary>Web development</summary><p>Fast, accessible builds your team can update on its own.</p></details><details name="s"><summary>SaaS motion animation</summary><p>Product animations and interface motion that show how your software works.</p></details></section>
+<section class="rv work" id="web-design"><h2 class="px">Web design</h2><p class="lead">Pick a project, then view the design.</p><div class="show" data-group="design"></div></section>
+<section class="rv work" id="web-development"><h2 class="px">Web development</h2><p class="lead">Pick a project, then visit the website.</p><div class="show" data-group="development"></div></section>
+<section class="rv work" id="motion"><h2 class="px">SaaS motion animation</h2><p class="lead">Swipe through the deck to see our animations.</p><div class="deck"></div><div class="arrows"><button type="button" data-step="-1" aria-label="Previous animation">←</button><button type="button" data-step="1" aria-label="Next animation">→</button></div></section>
 <section><h2 class="rv">How we work</h2><ol><li class="rv"><span class="px">Level 1</span><h3>Listen</h3><p>We learn who you need to reach.</p></li><li class="rv"><span class="px">Level 2</span><h3>Design</h3><p>You review real screens early.</p></li><li class="rv"><span class="px">Level 3</span><h3>Build</h3><p>We turn the design into a tested site.</p></li><li class="rv"><span class="px">Level 4</span><h3>Launch</h3><p>We publish and hand over the keys.</p></li></ol></section>
 </main>
 <footer id="contact" class="rv">
@@ -96,6 +133,141 @@ button.btn{background:transparent;cursor:pointer}button.btn:hover{background:var
 <small>© 2026 Visible WebStudio <span class="px">Press start</span></small>
 </footer>
 </div>
+<script>
+/* ADD YOUR PROJECTS HERE
+   name  : text on the card
+   link  : full address, e.g. 'https://yoursite.framer.website' (empty = "coming soon")
+   image : optional screenshot, e.g. 'https://.../shot.jpg' (empty = plain black card)
+   video : animation deck only. Full address of an MP4 file, e.g. 'https://.../demo.mp4' (not a YouTube page)
+   Web design and development show the first 4. The animation deck takes any number. */
+const blank=(word,n)=>Array.from({length:n},(_,i)=>({name:word+' '+(i+1),link:'',image:'',video:''}));
+const PROJECTS={
+  design:blank('Design',4),
+  development:blank('Website',4),
+  motion:blank('Motion',9)
+};
+(()=>{
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const two=n=>String(n).padStart(2,'0');
+const paint=(e,src)=>{if(src)e.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url("'+encodeURI(src)+'")'};
+
+const kinds={design:['Design','View design'],development:['Website','View website']};
+document.querySelectorAll('.show').forEach(box=>{
+  const [type,cta]=kinds[box.dataset.group];
+  const tiles=PROJECTS[box.dataset.group].slice(0,4).map((p,i)=>{
+    const tile=el('div','tile s'+i),big=el('div','big'),small=el('button','small');
+    paint(tile,p.image);
+    const row=el('span','row');row.append(el('span','',two(i+1)),el('span','tag',type));
+    const info=el('div');info.append(el('span','name',p.name),el('span','note',p.link?'':'Coming soon'));
+    const view=el('a','view',cta+' ↗');
+    if(p.link){view.href=p.link;view.target='_blank';view.rel='noopener'}else view.setAttribute('aria-disabled','true');
+    info.append(view);big.append(row,info);
+    small.type='button';small.setAttribute('aria-label','Show '+p.name);
+    small.append(el('span','row',two(i+1)),el('span','name',p.name));
+    big.hidden=i!==0;small.hidden=i===0;
+    tile.append(big,small);box.append(tile);
+    const t={tile,big,small,view,slot:i};
+    small.onclick=()=>{
+      const front=tiles.find(o=>o.slot===0);
+      front.slot=t.slot;t.slot=0;
+      tiles.forEach(o=>{o.tile.className='tile s'+o.slot;o.big.hidden=o.slot!==0;o.small.hidden=o.slot===0});
+      if(view.href)view.focus({preventScroll:true});
+    };
+    return t;
+  });
+});
+
+const deck=document.querySelector('.deck'),list=PROJECTS.motion,n=list.length,half=Math.floor(n/2);
+let active=0,startX=null,swiped=false,last=0;
+const cards=list.map((p,i)=>{
+  const c=el('button','card');c.type='button';paint(c,p.image);
+  const row=el('span','row');row.append(el('span','',two(i+1)),el('span','tag','Animation'));
+  const info=el('span','info');info.append(el('span','name',p.name),el('span','note',p.video||p.link?'':'Coming soon'),el('span','go','Watch animation ▶'));
+  c.append(row,info);
+  c.onclick=()=>{
+    if(swiped){swiped=false;return}
+    if(playing)return;
+    if(!p.video&&p.link){if(i!==active){active=i;draw()}else window.open(p.link,'_blank','noopener');return}
+    play(i);
+  };
+  deck.append(c);return c;
+});
+/* playing: the chosen card widens, the rest of the deck steps back */
+let playing=null;
+const close=el('button','close','✕ Close');close.type='button';close.hidden=true;deck.append(close);
+const pose=(deg,scale)=>'rotate('+deg+'deg) translateY(-850px) scale('+scale+') translateY(850px)';
+function size(){
+  const w=Math.min(880,deck.clientWidth-32),h=Math.round(w*9/16),top=Math.round((610-h)/2),c=cards[playing.i];
+  Object.assign(c.style,{width:w+'px',height:h+'px',left:'calc(50% - '+w/2+'px)',top:top+'px'});
+  Object.assign(close.style,{top:Math.max(8,top-48)+'px',right:'calc(50% - '+w/2+'px)'});
+}
+function play(i){
+  const c=cards[i],p=list[i],me=playing={i};
+  active=i;draw();size();c.classList.add('playing');close.hidden=false;
+  if(p.video){
+    const v=me.video=el('video');v.src=p.video;v.playsInline=true;c.classList.add('has-video');c.append(v);
+    v.onended=()=>{if(playing===me)stop()};
+    const failed=()=>{if(playing===me&&!me.failed){me.failed=true;v.remove();c.classList.remove('has-video');c.querySelector('.note').textContent='This video could not be played'}};
+    v.onerror=failed;v.play().catch(failed);
+  }else{
+    /* no video yet: a 4 second stand-in so you can see the effect */
+    const bar=me.bar=el('span','bar');c.append(bar);
+    me.anim=bar.animate([{width:'0%'},{width:'100%'}],{duration:4000,fill:'forwards'});
+    me.anim.onfinish=()=>{if(playing===me)stop()};
+  }
+  close.focus({preventScroll:true});
+}
+function stop(){
+  if(!playing)return;
+  const {i,video,bar,anim}=playing,c=cards[i];playing=null;
+  if(video){video.pause();video.remove()}
+  if(anim){anim.cancel();bar.remove()}
+  if(list[i].video)c.querySelector('.note').textContent='';
+  c.classList.remove('playing','has-video');close.hidden=true;
+  for(const k of ['width','height','left','top'])c.style[k]='';
+  draw();c.focus({preventScroll:true});
+}
+close.onclick=stop;
+addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+addEventListener('resize',()=>{if(playing)size()});
+function draw(){cards.forEach((c,i)=>{
+  const off=((i-active+n+half)%n)-half,seen=Math.abs(off)<=3;
+  const front=playing&&playing.i===i,back=playing&&!front,shown=seen&&!back;
+  c.style.transform=pose(front?0:off*10,back?.8:1);c.style.zIndex=front?30:20-Math.abs(off);
+  c.style.opacity=!seen?0:back?.25:1;c.style.pointerEvents=shown?'auto':'none';c.tabIndex=shown?0:-1;
+  c.setAttribute('aria-hidden',!shown);
+})}
+const step=d=>{if(n){stop();active=(active+d+n)%n;draw()}};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>step(+b.dataset.step));
+deck.addEventListener('pointerdown',e=>{swiped=false;if(e.target!==close)startX=e.clientX});
+addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX;startX=null;if(Math.abs(dx)>40){swiped=true;step(dx<0?1:-1)}});
+addEventListener('pointercancel',()=>{startX=null});
+deck.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+  e.preventDefault();
+  if(Math.abs(e.deltaX)>20&&Date.now()-last>350){last=Date.now();step(e.deltaX>0?1:-1)}
+},{passive:false});
+draw();
+
+/* keep the margin notes clear of the full-width deck */
+const notes=[...document.querySelectorAll('.m')].map(m=>({m,top:m.style.top}));
+function placeNotes(){
+  notes.forEach(o=>o.m.style.top=o.top);
+  const s=document.getElementById('motion'),from=s.offsetTop+100,to=s.offsetTop+s.offsetHeight+40;
+  const end={l:0,r:0};
+  [...notes].sort((a,b)=>a.m.offsetTop-b.m.offsetTop).forEach(({m})=>{
+    if(!m.offsetHeight)return;
+    const side=m.classList.contains('l')?'l':'r';
+    let y=Math.max(m.offsetTop,end[side]);
+    if(y<to&&y+m.offsetHeight>from)y=to;
+    if(y!==m.offsetTop)m.style.top=y+'px';
+    end[side]=y+m.offsetHeight+32;
+  });
+}
+addEventListener('resize',placeNotes);addEventListener('load',placeNotes);
+document.fonts.ready.then(placeNotes);placeNotes();
+})();
+</script>
 <script>
 const P='M130 100C165 100 220 200 258 290L298 385Q308 405 328 405T358 385L400 290C440 200 490 95 528 95S570 180 570 290S562 487 526 487S440 380 400 290L358 188Q348 167 328 167T298 188L258 290C220 380 165 488 130 488S86 400 86 290S96 100 130 100Z';
 document.querySelectorAll('.logo').forEach(s=>s.innerHTML='<path pathLength="1" d="'+P+'"/>');
