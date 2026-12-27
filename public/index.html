@@ -61,6 +61,14 @@ input,select,textarea{background:var(--bg);border:1px solid var(--mute);border-r
 button.btn{background:transparent;cursor:pointer}button.btn:hover{background:var(--ink);color:var(--bg)}
 .hp{position:absolute;left:-9999px;width:1px}
 /* Projects */
+.art{image-rendering:pixelated}
+.tile.art{background-size:contain;background-position:center}
+.tile.art.s0{background-size:auto 62%;background-position:center 15%}
+.card.art{background-size:100% auto;background-position:center 30%}
+.card.art.light,.art.light .name,.art.light .go{color:#4a3f35}
+.art.light .tag,.art.light .go{border-color:#4a3f3555}
+.art.light .psmall,.art.light .pbig{color:#4a3f35}
+.art.light .view{background:#4a3f35;color:#fff}
 .work .lead{color:var(--mute);margin:-18px auto 36px;max-width:46ch}
 [hidden]{display:none!important}
 .show{position:relative;height:480px;text-align:left}
@@ -130,7 +138,7 @@ button.card{color:#fff}
 <button class="btn">Send enquiry</button>
 <p id="st" role="status"></p>
 </form>
-<small>© 2026 Visible WebStudio <span class="px">Press start</span></small>
+<small>© 2026 Visible WebStudio <a class="px" href="#top">Press start</a></small>
 </footer>
 </div>
 <script>
@@ -141,28 +149,36 @@ button.card{color:#fff}
    video : animation deck only. Put the MP4 in public/videos and write '/videos/file-name.mp4' (letters, numbers, - and _ only)
    Web design and development show the first 4. The animation deck takes any number. */
 const blank=(word,n)=>Array.from({length:n},(_,i)=>({name:word+' '+(i+1),link:'',image:'',video:''}));
+/* pixel-art thumbnails */
+const ART={
+  bloom:'data:image/png;base64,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',
+  visible:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZcAAAFyCAIAAAC2jQBrAAAFT0lEQVR42u3dsU0jURCAYRttamNiEqiCCohpgYAKaADRABXQBDEVkNACJPRBAGTeBVa763kz3xci3cn77Ps1nEbP6812twJo1pEjAFQMQMUAVAxQMQAVA1AxABUDVAxAxQBUDEDFABUDUDEAFQNQMUDFAFQMQMUAFQNQMQAVA1AxQMUAVAxAxQBUDFAxABUDUDEAFQNUDEDFAFQMQMUAFQNQMQAVA1QMQMUAVAxAxQAVA1AxABUDUDFAxQBUDEDFAFQMUDEAFQNQMQAVA1QMQMUAVAxQMQAVA1AxABUDVAxAxQBUDEDFABUDUDEAFQNQMUDFAFQMQMUAVAxQMQAVA1AxQMUAVAxAxQBUDFAxABUDUDEAFQNUDEDFAGbRlX3yx4ePvT+/uT31sQCzGICKAagYoGIAKgagYgAqBqgYgIoBqBiAigEqBqBiACoGFLbebHdpHqbvsp35uMYHzGIAKgaoGICKAagYgIoBKgbQjFT7Yv/im9zALAagYgAqBqgYgIoBqBiAigEqBqBiACoGoGKAigGoGICKAexT92YewCwGoGIAKgaoGICKAagYgIoBKgagYgAqBqBigIoBRNY5gqye388dwuXZm0MwiwGoGICKAagYoGIAKgagYgAqBqTgO5AaYH91YXZlzWIAKgagYoCKAagYgIoBqBiQk32xpUVe/gq+JxV8b86WmVkMQMUAFQNQMQAVA1AxQMUAVAxgTrZeZxFhP9MSpjfCLAagYgAqBqBigIoBqBiAigGoGJCIrddfuF904XPI90TBz8EsBqBiACoGqBiAigGoGICKASoG0Ahbr98i70BOvgAZfOHz4EdkIdYsBqBiACoGqBiAigGoGICKATl1pZ42356Uhx1+2JSrVaUe1iwGqBiAigGoGICKASoGoGIAKgbwI+HWa7vbnottLV6cvO79+fb45OCn2vfalnx5A29E5E/XwGvLvRBrFgNUDEDFAFQMUDEAFQNQMQAVA2podeu11EWmk5/DwProwU372sougpY6B7MYoGIAKgagYoCKAagYgIoBqBhQQ/StV9utcKh/Yq0sxJrFAL9RAqgYgIoBKgagYgAqBqBiQA2dIygo8i6xPWfMYoCKAagYgIoBqBigYgAqBjCX6Ptiffe02Sr6cvF0N+JPvVzdT/VGjHsvpv3bxp7Dtc/PyneDA6gYgIoBKgagYgAqBqBigIoBNGO92e6SPVK7C7HT7h8udg4jXnbk15by05VgtdUsBqgYgIoBqBiAigEqBqBiACoGlJdw63VAqZVF1+FWO7rcq61mMUDFAFQMQMUAVAxQMQAVA1AxoLyu1NMOrAXm2xH1sAU/xmYxABUDUDEAFQNUDEDFAFQMYEitWxJHCL5atdjqULvf5u2dNYsBqBiAigGoGKBiACoGoGIAKgakYOt1FhE2Kq1NeiPMYgAqBqBiACoGqBiAigGoGICKAYnYel1a5CtGg+9nup0VsxigYgAqBqBiACoGqBiAigGoGFCYrdcGBN/2zMf+qlkMQMUAVAxQMQAVA1AxABUDcrIvlpYts5XNL7MYgIoBqBhAv84RQBqPDx97f35ze2oWA1AxABUDUDEgFf+7n5aFT8xiACoGoGIAKgaoGICKAagYgIoBKgYQhBurIbS+y3bm09w1PmYxwG+UACoGoGKAigGoGICKAfyVfTHIwze5AagYgIoBqBigYgAqBqBiACoGqBiAigGoGICKASoGoGIAU3AzD2AWA1AxABUDVAxAxQBUDEDFABUDUDEAFQNQMUDFAFQMQMUAVAxQMQAVA1AxQMUAVAxAxQBUDFAxgLZ8AtUOr3BsIRYzAAAAAElFTkSuQmCC'
+};
 const PROJECTS={
   design:[
-    {name:'BLOOM',link:'https://brave-thanks-651342.framer.app/',image:''},
+    {name:'BLOOM',link:'https://brave-thanks-651342.framer.app/',image:ART.bloom,art:'#f6efe2',light:true},
     ...blank('Design',4).slice(1)
   ],
   development:blank('Website',4),
   motion:[
-    {name:'Visible motion',link:'',image:'',video:'/videos/visible-motion.mp4'},
+    {name:'Visible motion',link:'',image:ART.visible,art:'#0d0e10',video:'/videos/visible-motion.mp4'},
     ...blank('Motion',9).slice(1)
   ]
 };
 (()=>{
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const two=n=>String(n).padStart(2,'0');
-const paint=(e,src)=>{if(src)e.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url("'+encodeURI(src)+'")'};
+/* art = background colour for pixel art: shown whole and undimmed. Screenshots (no art) fill the card and are darkened. */
+const paint=(e,p)=>{if(!p.image)return;const url='url("'+encodeURI(p.image)+'")';
+  if(p.art){e.classList.add('art');if(p.light)e.classList.add('light');e.style.backgroundColor=p.art;e.style.backgroundImage=url}
+  else e.style.backgroundImage='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),'+url};
 
 const kinds={design:['Design','View design'],development:['Website','View website']};
 document.querySelectorAll('.show').forEach(box=>{
   const [type,cta]=kinds[box.dataset.group];
   const tiles=PROJECTS[box.dataset.group].slice(0,4).map((p,i)=>{
     const tile=el('div','tile s'+i),big=el('div','pbig'),small=el('button','psmall');
-    paint(tile,p.image);
+    paint(tile,p);
     const row=el('span','row');row.append(el('span','',two(i+1)),el('span','tag',type));
     const info=el('div');info.append(el('span','name',p.name),el('span','note',p.link?'':'Coming soon'));
     const view=el('a','view',cta+' ↗');
@@ -186,7 +202,7 @@ document.querySelectorAll('.show').forEach(box=>{
 const deck=document.querySelector('.deck'),list=PROJECTS.motion,n=list.length,half=Math.floor(n/2);
 let active=0,startX=null,swiped=false,last=0;
 const cards=list.map((p,i)=>{
-  const c=el('button','card');c.type='button';paint(c,p.image);
+  const c=el('button','card');c.type='button';paint(c,p);
   const row=el('span','row');row.append(el('span','',two(i+1)),el('span','tag','Animation'));
   const info=el('span','info');info.append(el('span','name',p.name),el('span','note',p.video||p.link?'':'Coming soon'),el('span','go','Watch animation ▶'));
   c.append(row,info);
