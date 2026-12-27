@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { pipeline } = require('node:stream');
 const { DatabaseSync } = require('node:sqlite');
 
 const PORT = process.env.PORT || 3000;
@@ -21,6 +22,27 @@ const isAdmin = req => {
   const given = Buffer.from((req.headers.authorization || '').slice(6), 'base64').toString();
   return crypto.timingSafeEqual(hash(given), hash('admin:' + PASSWORD));
 };
+
+// Videos in public/videos. Range requests are needed for playback in Safari and on iPhones.
+function video(req, res, name) {
+  const file = path.join(__dirname, 'public', 'videos', name);
+  fs.stat(file, (err, info) => {
+    if (err || !info.isFile()) return send(res, 404, { error: 'Not found' });
+    let start = 0, end = info.size - 1, code = 200;
+    const headers = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff' };
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (range && (range[1] || range[2])) {
+      if (range[1]) { start = Number(range[1]); if (range[2]) end = Math.min(Number(range[2]), end); }
+      else start = Math.max(info.size - Number(range[2]), 0);
+      if (start > end) { res.writeHead(416, { 'Content-Range': `bytes */${info.size}` }); return res.end(); }
+      code = 206;
+      headers['Content-Range'] = `bytes ${start}-${end}/${info.size}`;
+    }
+    headers['Content-Length'] = end - start + 1;
+    res.writeHead(code, headers);
+    pipeline(fs.createReadStream(file, { start, end }), res, () => {});
+  });
+}
 
 const hits = new Map();
 setInterval(() => hits.clear(), 10 * 60 * 1000).unref();
@@ -49,6 +71,8 @@ http.createServer(async (req, res) => {
   try {
     const url = req.url.split('?')[0];
     if (req.method === 'GET' && url === '/') return page(res, 'public/index.html');
+    const clip = req.method === 'GET' && url.match(/^\/videos\/([\w-]+\.mp4)$/);
+    if (clip) return video(req, res, clip[1]);
     if (req.method === 'POST' && url === '/api/enquiries') return await create(req, res);
     if (url === '/admin' || url.startsWith('/api/')) {
       if (!isAdmin(req)) {
