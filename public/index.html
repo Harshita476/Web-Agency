@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visible WebStudio</title>
+<meta name="claude:search" content="Website for Visible WebStudio, a web agency. A minimal centred page with a large opening statement, services, process and a big self-drawing logo, with pixel-style accents.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Pixelify+Sans&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#000;--mute:#5d6068;--blue:#2b3bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0e12;--ink:#f5f6f8;--mute:#a2a6b1;--blue:#8c96ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0e12;--ink:#f5f6f8;--mute:#a2a6b1;--blue:#8c96ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;text-align:center}
+.wrap{max-width:880px;margin:auto;padding:0 24px}
+h1,h2,h3,summary{font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.03em;line-height:1.15}
+h1{font-size:clamp(42px,9vw,88px);max-width:10em;margin:0 auto 28px}
+h2{font-size:clamp(28px,5vw,44px);margin-bottom:28px}
+.px{font-family:'Pixelify Sans',monospace;color:var(--blue)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+header{display:flex;justify-content:center;padding:28px 0;font:700 17px 'Plus Jakarta Sans',sans-serif}
+.btn{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:9px 20px;font-weight:500;font-size:14px;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+section,footer{padding-top:120px}
+.intro{padding-top:14vh}
+h1 span{display:inline-block;animation:in .8s var(--d) both}
+.sub{color:var(--mute);max-width:46ch;margin:0 auto 28px;animation:in .8s 1.2s both}
+summary{list-style:none;cursor:pointer;padding:12px 0;font-size:clamp(28px,6vw,52px);font-weight:700;transition:color .25s}
+summary:hover,details[open] summary{color:var(--blue)}
+details p{color:var(--mute);max-width:42ch;margin:0 auto 20px;animation:in .4s}
+ol{list-style:none;display:grid;gap:56px}
+li h3{font-size:24px;margin:4px 0}
+li p{color:var(--mute)}
+svg{fill:none;stroke:currentColor;stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+svg path{stroke-dasharray:1;animation:draw 2s .1s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes in{from{opacity:0;transform:translateY(16px);filter:blur(8px)}}
+footer{padding-bottom:32px}
+footer>svg{width:min(240px,60%);margin-bottom:28px}
+footer h2{margin-bottom:24px}
+footer small{display:block;margin-top:80px;color:var(--mute)}
+.js .rv{opacity:0}.js .rv.on{opacity:1;animation:in .8s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1}}
+body{position:relative;overflow-x:clip}
+.m{position:absolute;display:none;width:150px;font-size:12px;line-height:1.6;color:var(--mute);text-align:left;border-top:1px solid var(--ink);padding-top:10px}
+.m b{display:block;font:700 22px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px}
+.m.big b{font-size:72px;line-height:1}
+.l{left:24px}.r{right:24px;text-align:right}
+.v{writing-mode:vertical-rl;width:auto;border:0;padding:0;font:700 64px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.v.px{font:400 30px/1 'Pixelify Sans',monospace;color:var(--blue)}
+@media(min-width:1200px){.m{display:block}}
+body::before,body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(40% 35% at 12% 18%,rgba(70,90,255,.17),transparent 70%),radial-gradient(38% 40% at 90% 42%,rgba(255,150,105,.14),transparent 70%),radial-gradient(50% 38% at 35% 96%,rgba(135,110,255,.15),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+body::after{opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.08)}}
+form{display:grid;gap:10px;max-width:440px;margin:auto}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{background:var(--bg);border:1px solid var(--mute);border-radius:12px;padding:11px 14px;width:100%}
+button.btn{background:transparent;cursor:pointer}button.btn:hover{background:var(--ink);color:var(--bg)}
+.hp{position:absolute;left:-9999px;width:1px}
+</style>
+</head>
+<body>
+<aside aria-label="Margin notes">
+<div class="m l" style="top:4%"><b>Issue no. 01</b>Notes on being seen, from Visible WebStudio.</div>
+<div class="m r px v" style="top:6%">be visible</div>
+<div class="m r" style="top:23%"><b>“If they can’t find you, they can’t choose you.”</b>On first impressions</div>
+<div class="m l v" style="top:32%">Design</div>
+<div class="m l big" style="top:50%"><b>Aa</b>Set in Plus Jakarta Sans for headlines and Inter for reading.</div>
+<div class="m r v" style="top:46%">Develop</div>
+<div class="m r" style="top:66%"><b>On motion</b>Movement should explain something, then get out of the way.</div>
+<div class="m l v" style="top:70%">Animate</div>
+<div class="m l px v" style="top:88%">to be continued</div>
+</aside>
+<div class="wrap">
+<header><a href="#top" aria-label="Visible WebStudio home"><svg class="logo" width="46" viewBox="60 70 540 445" aria-hidden="true"></svg></a></header>
+<main>
+<section class="intro" id="top"><h1><span style="--d:0.20s">We</span> <span style="--d:0.32s">make</span> <span style="--d:0.44s">websites</span> <span style="--d:0.56s">that</span> <span style="--d:0.68s">get</span> <span style="--d:0.80s">you</span> <span style="--d:0.92s">seen.</span> </h1><p class="sub">Web design, web development and SaaS motion animation.</p><a class="btn sub" href="#contact">Start a project</a></section>
+<section class="rv"><h2 class="px">What we make</h2><details name="s"><summary>Web design</summary><p>Layouts and interaction shaped around your content, on every screen.</p></details><details name="s"><summary>Web development</summary><p>Fast, accessible builds your team can update on its own.</p></details><details name="s"><summary>SaaS motion animation</summary><p>Product animations and interface motion that show how your software works.</p></details></section>
+<section><h2 class="rv">How we work</h2><ol><li class="rv"><span class="px">Level 1</span><h3>Listen</h3><p>We learn who you need to reach.</p></li><li class="rv"><span class="px">Level 2</span><h3>Design</h3><p>You review real screens early.</p></li><li class="rv"><span class="px">Level 3</span><h3>Build</h3><p>We turn the design into a tested site.</p></li><li class="rv"><span class="px">Level 4</span><h3>Launch</h3><p>We publish and hand over the keys.</p></li></ol></section>
+</main>
+<footer id="contact" class="rv">
+<svg class="logo" viewBox="60 70 540 445" role="img" aria-label="Visible WebStudio logo"></svg>
+<h2>Ready to be seen?</h2>
+<form id="f">
+<input name="name" placeholder="Your name" aria-label="Your name" required maxlength="80">
+<input name="email" type="email" placeholder="Email" aria-label="Email" required maxlength="120">
+<select name="service" aria-label="Service"><option>Web design</option><option>Web development</option><option>SaaS motion animation</option></select>
+<textarea name="message" rows="4" placeholder="Tell us about your project" aria-label="Message" required maxlength="2000"></textarea>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<button class="btn">Send enquiry</button>
+<p id="st" role="status"></p>
+</form>
+<small>© 2026 Visible WebStudio <span class="px">Press start</span></small>
+</footer>
+</div>
+<script>
+const P='M130 100C165 100 220 200 258 290L298 385Q308 405 328 405T358 385L400 290C440 200 490 95 528 95S570 180 570 290S562 487 526 487S440 380 400 290L358 188Q348 167 328 167T298 188L258 290C220 380 165 488 130 488S86 400 86 290S96 100 130 100Z';
+document.querySelectorAll('.logo').forEach(s=>s.innerHTML='<path pathLength="1" d="'+P+'"/>');
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('svg path').forEach(p=>{p.style.animation='none';p.getBoundingClientRect();p.style.animation=''});o.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>o.observe(e))}
+</script>
+<canvas id="bud" width="11" height="10" aria-hidden="true" style="position:fixed;left:0;top:0;width:44px;height:40px;image-rendering:pixelated;pointer-events:none;z-index:20"></canvas>
+<script>
+(()=>{const c=document.getElementById('bud'),g=c.getContext('2d');
+const body=['.....#.....','.....#.....','..#######..','.#########.','.#ww###ww#.','.#wk###wk#.','.#########.','..#######..'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let x=innerWidth-60,y=innerHeight-80,tx=x,ty=y;
+const aim=e=>{tx=Math.min(e.clientX+18,innerWidth-48);ty=Math.min(e.clientY+18,innerHeight-44)};
+addEventListener('pointermove',aim);addEventListener('pointerdown',aim);
+function frame(t){const dx=tx-x,dy=ty-y,moving=Math.hypot(dx,dy)>2,k=calm?1:.09;x+=dx*k;y+=dy*k;
+const blink=t%3200<140,step=moving&&!calm?Math.floor(t/120)%2:0;
+g.clearRect(0,0,11,10);
+const blue=getComputedStyle(document.documentElement).getPropertyValue('--blue').trim();
+body.forEach((r,j)=>[...r].forEach((p,i)=>{if(p==='.')return;g.fillStyle=p==='#'||(blink&&j===4)?blue:p==='w'||blink?'#fff':'#000';if(blink&&j===5&&p!=='#')g.fillStyle='#000';g.fillRect(i,j,1,1)}));
+g.fillStyle=blue;(step?[3,6]:[2,7]).forEach(i=>g.fillRect(i,8,2,2));
+const bob=calm||moving?0:Math.round(Math.sin(t/400)*2);
+c.style.transform=`translate(${x}px,${y+bob}px) scaleX(${dx<-2?-1:1})`;
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+</script>
+<script>
+const f=document.getElementById('f'),st=document.getElementById('st');
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;st.textContent='Sending…';
+try{const r=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+const d=await r.json();if(!r.ok)throw new Error(d.error);f.reset();st.textContent='Enquiry sent. We’ll reply by email.'}
+catch(x){st.textContent=x.message||'Could not send. Please try again.'}b.disabled=false};
+</script>
+</body>
+</html>
