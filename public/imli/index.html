@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imli &amp; Oak – concept café</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--wall:#F4E4CF;--paper:#FFF8EC;--ink:#3D261C;--mute:#765A4A;--leaf:#8E3B2E;--leaf2:#F1DCC0;--sun:#E9A23B;--chilli:#A8322A;--line:#E6CDAE;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;padding-bottom:80px}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(34px,6vw,62px);margin-bottom:14px}
+h2{font-size:26px;margin:36px 0 14px}
+h3{font-size:19px}
+a{color:var(--leaf)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}main:focus{outline:0}
+header{display:flex;align-items:center;gap:20px;padding:12px max(18px,calc(50% - 540px));background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font:400 22px 'Young Serif',Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;white-space:nowrap}
+nav a.on{border-color:var(--sun);font-weight:700}
+main{max-width:1116px;margin:auto;padding:28px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:2px solid var(--leaf);border-radius:8px;background:var(--leaf);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--leaf)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.side{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.mute{color:var(--mute)}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--paper);border-radius:99px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[disabled]{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:500;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+input[type=checkbox],input[type=radio]{display:inline;width:18px;height:18px;min-height:0;margin:0 8px 0 0;accent-color:var(--leaf);vertical-align:-3px}
+.err{color:var(--chilli);font-weight:700;margin:8px 0}
+.dish{display:flex;gap:14px;text-align:left;width:100%;cursor:pointer;align-items:center}
+.dish svg{width:84px;height:84px;flex:none}
+.dish.out{opacity:.5;cursor:not-allowed}
+.veg{display:inline-block;width:12px;height:12px;border:2px solid #217a3c;background:radial-gradient(#217a3c 45%,transparent 50%);margin-right:6px}
+.veg.no{border-color:var(--chilli);background:radial-gradient(var(--chilli) 45%,transparent 50%)}
+.plan{width:100%;height:auto;background:#E7E2D3;border-radius:16px;border:8px solid var(--leaf)}
+.plan .t{cursor:pointer}.plan .t circle,.plan .t rect{fill:var(--paper);stroke:var(--leaf);stroke-width:3}
+.plan .t.busy{cursor:not-allowed}.plan .t.busy circle,.plan .t.busy rect{fill:#b9b4a6;stroke:#8d887b}
+.plan .t.sel circle,.plan .t.sel rect{fill:var(--sun);stroke:var(--ink)}
+.plan text{font:700 15px Figtree,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.steps{list-style:none;display:flex;gap:6px;margin:0 0 20px}
+.steps li{flex:1;border-top:5px solid var(--line);padding-top:6px;font-size:14px;color:var(--mute)}
+.steps li.done{border-color:var(--leaf);color:var(--ink);font-weight:700}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.total{font-weight:700;font-size:20px;border:0}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stamp{width:48px;height:48px;border-radius:50%;border:2px dashed var(--leaf);display:grid;place-items:center}
+.stamp.on{background:var(--sun);border-style:solid;border-color:var(--ink)}
+dialog{margin:auto;width:min(520px,94vw);max-height:90vh;border:0;border-radius:16px;padding:22px;color:var(--ink)}
+dialog::backdrop{background:#3d261cb0}
+fieldset{border:0;margin:16px 0}legend{font-weight:700;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;z-index:20;max-width:90vw}
+#toast:empty{display:none}
+footer{max-width:1116px;margin:40px auto 0;padding:20px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+/* cozy evening layer */
+body{background:radial-gradient(60% 40% at 85% 0,#FBD59A99,transparent 70%),radial-gradient(50% 45% at 0 55%,#F2BFA055,transparent 70%),var(--wall);background-attachment:fixed}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;background:radial-gradient(circle at 50% 13px,#FFF1C2 0 3px,#F6B94A 4px 5px,#F6B94A55 6px,transparent 11px) 0 0/54px 22px repeat-x,radial-gradient(34px 9px at 50% -2px,transparent 80%,#6B4A35 86%,transparent 100%) 27px 0/54px 22px repeat-x}
+main{padding-top:40px}
+.box{border-radius:22px;box-shadow:0 10px 24px -16px #6B3A1E88}
+.btn{border-radius:99px}
+input,select,textarea{border-radius:14px}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf)}
+.dish svg{background:radial-gradient(circle,#F6DDB6 55%,transparent 71%);border-radius:50%}
+.dish:not(.out):hover{border-color:var(--sun);box-shadow:0 12px 28px -14px #C9791F99}
+h1{font-size:clamp(34px,4.8vw,54px)}
+dialog{background:var(--paper);border-radius:28px}
+footer{border-top:2px dashed var(--line)}
+.plan{background:#C99668 repeating-linear-gradient(90deg,transparent 0 46px,#8A5A3833 46px 48px);border:10px solid #6B4330;border-radius:30px;box-shadow:0 18px 36px -20px #4A2714}
+.plan .t circle,.plan .t rect{fill:#FFF3DA;stroke:#7A4A2E;stroke-width:4;filter:drop-shadow(0 0 9px #FFE3A0)}
+.plan .t.busy circle,.plan .t.busy rect{fill:#A98567;stroke:#7D5C45;filter:none}
+.plan .t.sel circle,.plan .t.sel rect{fill:var(--sun);stroke:var(--ink)}
+@media(max-width:800px){
+.two,.side,.kan{grid-template-columns:1fr}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);justify-content:space-around;gap:0;z-index:9}
+nav a{padding:14px 6px;font-size:14px}.wide{display:none}
+}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">Imli &amp; Oak</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#book">Book</a><a href="#events" class="wide">Events</a><a href="#cart">Cart <b id="count"></b></a><a href="#me">My visits</a></nav></header>
+<main id="app" tabindex="-1"></main>
+<footer>Concept project by Visible WebStudio. Sample menu, prices and bookings; nothing is charged or sent.
+<div class="row"><a href="#visit">Visit us</a><a href="#story">Our story</a><a href="#events">Events</a><a href="#staff">Staff view</a><button class="btn alt small" data-act="reset">Reset demo</button></div></footer>
+<dialog id="dlg" aria-label="Customise dish"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const MENU=[
+['chai','Drinks','Tamarind courtyard chai',90,1,'Slow-boiled with ginger and cardamom.','cup','#b9773f'],
+['coffee','Drinks','South Indian filter coffee',120,1,'Frothed tumbler to tumbler.','cup','#6b3f26'],
+['cooler','Drinks','Imli mint cooler',160,1,'Tamarind, jaggery, mint and black salt.','glass','#8a4b24'],
+['poha','Breakfast','Kanda poha',150,1,'Peanuts, curry leaf, lime.','bowl','#e8b923'],
+['eggs','Breakfast','Masala omelette on sourdough',240,0,'Three eggs, green chilli, coriander.','plate','#efc44a'],
+['dosa','Breakfast','Ghee podi dosa',210,1,'Crisp, with sambar and two chutneys.','plate','#d8953a'],
+['vada','Small plates','Vada pav sliders',220,1,'Three, with dry garlic chutney.','plate','#c67a2c'],
+['tikka','Small plates','Charred paneer tikka',320,1,'Hung curd and mustard oil.','plate','#d4572c'],
+['wings','Small plates','Gunpowder chicken wings',360,0,'Curry leaf butter.','plate','#a8322a'],
+['khichdi','Mains','Millet khichdi bowl',330,1,'Foxtail millet, ghee, papad.','bowl','#c9a43a'],
+['curry','Mains','Malvani fish curry and rice',460,0,'Coconut, kokum, red rice.','bowl','#c2491f'],
+['pizza','Mains','Wood-fired makhani pizza',420,1,'Tomato makhani, basil, mozzarella.','plate','#c8452c'],
+['kulfi','Sweets','Saffron pistachio kulfi',180,1,'On a stick, the old way.','glass','#e9a93a'],
+['cake','Sweets','Jaggery date cake',220,0,'Warm, with cream.','plate','#7a4321']
+].map(([id,cat,name,price,veg,desc,art,col])=>({id,cat,name,price,veg,desc,art,col}));
+const TABLES=[[1,95,90,2],[2,245,75,2],[3,500,80,4],[4,95,230,4],[5,515,225,2],[6,110,355,6],[7,305,365,4],[8,495,355,6]];
+const SLOTS=['09:00','10:30','12:30','13:30','16:00','17:30','19:00','20:00','21:00'];
+const EVENTS=[{id:'jazz',name:'Courtyard jazz evening',off:5,time:'19:00',price:500,seats:12},{id:'pot',name:'Kulhad pottery morning',off:12,time:'10:00',price:1200,seats:8},{id:'millet',name:'Cooking with millets',off:19,time:'11:00',price:900,seats:10}];
+const fresh=()=>({cart:[],orders:[],bookings:[],out:[],rsvp:{},stamps:3});
+let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem('imli')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('imli',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const toast=m=>{const t=$('#toast');t.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>t.textContent='',2600)};
+let F={cat:'All',veg:false,q:''},B={date:iso(day(1)),time:'',guests:2,table:0},D=null,err='',who={name:'',phone:''};
+
+const art=m=>{const c=m.col;const s={
+cup:`<path d="M24 38h42l-5 32q-1 6-8 6H37q-7 0-8-6z" fill="#fff" stroke="#33231C" stroke-width="3"/><ellipse cx="45" cy="38" rx="21" ry="6" fill="${c}" stroke="#33231C" stroke-width="3"/><path d="M38 28q-6-8 2-16M52 28q-6-8 2-16" fill="none" stroke="#6E625B" stroke-width="3" stroke-linecap="round"/>`,
+glass:`<path d="M30 20h40l-6 62H36z" fill="#fff" stroke="#33231C" stroke-width="3"/><path d="M33 38h34l-5 41H38z" fill="${c}"/><path d="M55 40L72 8" stroke="#14534A" stroke-width="5"/>`,
+bowl:`<path d="M12 46h76q-4 32-38 32T12 46z" fill="#A4533A"/><ellipse cx="50" cy="46" rx="38" ry="14" fill="${c}" stroke="#A4533A" stroke-width="4"/><path d="M40 43q8-8 14 0" fill="none" stroke="#217a3c" stroke-width="5"/>`,
+plate:`<circle cx="50" cy="50" r="40" fill="#fff" stroke="#A4533A" stroke-width="4"/><circle cx="50" cy="50" r="29" fill="none" stroke="#F1DCC0" stroke-width="3"/><circle cx="40" cy="45" r="14" fill="${c}"/><circle cx="61" cy="52" r="13" fill="${c}"/><circle cx="46" cy="64" r="10" fill="${c}"/><path d="M50 34q10-6 15 3" fill="none" stroke="#217a3c" stroke-width="5"/>`};
+return `<svg viewBox="0 0 100 100" aria-hidden="true">${s[m.art]}</svg>`};
+
+/* A table is busy if booked by the guest, or by the sample pattern for that date and time */
+const busy=(t,date,time)=>S.bookings.some(b=>b.table===t&&b.date===date&&b.time===time&&b.status!=='Cancelled')||(t*7+Number(date.slice(-2))*3+Number((time||'0').slice(0,2)))%5===0;
+const plan=(date,time,guests,sel)=>`<svg class="plan" viewBox="0 0 600 440" role="group" aria-label="Courtyard table plan">
+<circle cx="300" cy="200" r="82" fill="#4F6B3A" opacity=".25"/><circle cx="270" cy="180" r="52" fill="#4F6B3A" opacity=".6"/><circle cx="335" cy="195" r="58" fill="#4F6B3A" opacity=".6"/><circle cx="300" cy="235" r="46" fill="#4F6B3A" opacity=".6"/><circle cx="300" cy="208" r="14" fill="#33231C"/>
+<g fill="#FFD36B" style="filter:drop-shadow(0 0 6px #FFE9A8)"><circle cx="252" cy="182" r="6"/><circle cx="345" cy="170" r="6"/><circle cx="330" cy="248" r="6"/><circle cx="287" cy="140" r="6"/></g><text x="300" y="305">Tamarind tree</text><text x="300" y="428">Entrance</text><text x="390" y="35">Kitchen window</text>
+${TABLES.map(([n,x,y,s])=>{const no=busy(n,date,time)||s<guests;return `<g class="t ${no?'busy':''} ${sel===n?'sel':''}" data-act="table" data-id="${n}" tabindex="${no?-1:0}" role="button" aria-disabled="${no}" aria-pressed="${sel===n}" aria-label="Table ${n}, ${s} seats${no?', unavailable':''}">${s>4?`<rect x="${x-55}" y="${y-30}" width="110" height="60" rx="12"/>`:`<circle cx="${x}" cy="${y}" r="${s>2?40:30}"/>`}<text x="${x}" y="${y+1}">T${n}</text><text x="${x}" y="${y+17}">${s} seats</text></g>`}).join('')}</svg>`;
+
+const dishCard=m=>{const out=S.out.includes(m.id);return `<button class="box dish ${out?'out':''}" data-act="dish" data-id="${m.id}" ${out?'disabled':''}>${art(m)}<span><span class="veg ${m.veg?'':'no'}" title="${m.veg?'Vegetarian':'Non-vegetarian'}"></span><b>${m.name}</b><br><span class="mute">${m.desc}</span><br><b>${rs(m.price)}</b>${out?' · Sold out today':''}</span></button>`};
+const menuList=()=>{const l=MENU.filter(m=>(F.cat==='All'||m.cat===F.cat)&&(!F.veg||m.veg)&&(m.name+m.desc).toLowerCase().includes(F.q.toLowerCase()));
+return l.length?l.map(dishCard).join(''):'<p>No dishes match. Clear the search or pick another section.</p>'};
+const subtotal=()=>S.cart.reduce((a,l)=>a+l.price*l.qty,0);
+const stage=o=>o.status;const STAGES=['Received','Preparing','Ready','Collected'];
+
+const V={
+home:()=>{const d=iso(day(1));return `<div class="two"><div><h1>Pull up a chair under the tamarind tree</h1><p class="mute">Slow chai, warm plates and lamps after dark. Open every day, 8:30 am to 11 pm.</p><p class="row" style="margin-top:20px"><a class="btn" href="#book">Book a table</a><a class="btn alt" href="#menu">Order from the menu</a></p></div>
+<div><a href="#book" aria-label="Choose a table">${plan(d,'20:00',1,0).replace(/data-act="table"/g,'').replace(/tabindex="0"/g,'tabindex="-1"')}</a><p class="mute">Tables free tomorrow at 8 pm are lit.</p></div></div>
+<h2>From the kitchen today</h2><div class="cards">${['dosa','tikka','cooler'].map(i=>dishCard(MENU.find(m=>m.id===i))).join('')}</div>
+<h2>Coming up</h2>${V.eventCards()}`},
+menu:()=>`<h1>Menu</h1><label>Search dishes<input id="q" type="search" value="${esc(F.q)}" placeholder="Try paneer or jaggery"></label>
+<div class="row">${['All',...new Set(MENU.map(m=>m.cat))].map(c=>`<button class="chip" data-act="cat" data-id="${c}" aria-pressed="${F.cat===c}">${c}</button>`).join('')}<label style="margin:0"><input type="checkbox" id="vegonly" ${F.veg?'checked':''}>Vegetarian only</label></div><div class="cards" id="list" style="margin-top:18px">${menuList()}</div>`,
+cart:()=>{if(!S.cart.length)return `<h1>Your cart is empty</h1><p>Pick a few dishes and they'll appear here.</p><p style="margin-top:16px"><a class="btn" href="#menu">See the menu</a></p>`;
+const s=subtotal(),tax=Math.round(s*.05);return `<h1>Your order</h1><div class="side"><div class="box">${S.cart.map((l,i)=>`<div class="line"><span><b>${l.name}</b><br><span class="mute">${esc(l.extra)}</span></span><span class="row"><button class="btn alt small" data-act="qty" data-id="${i}:-1" aria-label="One less ${l.name}">−</button>${l.qty}<button class="btn alt small" data-act="qty" data-id="${i}:1" aria-label="One more ${l.name}">+</button><b>${rs(l.price*l.qty)}</b></span></div>`).join('')}<div class="line"><span>GST (5%)</span><span>${rs(tax)}</span></div><div class="line total"><span>Total</span><span>${rs(s+tax)}</span></div></div>
+<form class="box" id="checkout" novalidate><h3>Checkout</h3><fieldset><legend>How will you eat?</legend><label><input type="radio" name="mode" value="Pickup" checked>Pick up at the counter</label><label><input type="radio" name="mode" value="Dine in">I'm at a table</label></fieldset>
+<label>Name<input name="name" autocomplete="name" value="${esc(who.name)}"></label><label>Mobile number<input name="phone" inputmode="numeric" maxlength="10" placeholder="10 digits" value="${esc(who.phone)}"></label><label>Table number (dine in only)<input name="table" inputmode="numeric" maxlength="2"></label>
+<fieldset><legend>Pay</legend><label><input type="radio" name="pay" value="UPI" checked>UPI (simulated)</label><label><input type="radio" name="pay" value="At counter">At the counter</label></fieldset><p class="err" role="alert">${err}</p><button class="btn" style="width:100%">Place order</button></form></div>`},
+track:id=>{const o=S.orders.find(o=>o.id===+id);if(!o)return V.me();const n=STAGES.indexOf(stage(o));return `<h1>Order #${o.id}</h1><ol class="steps">${STAGES.map((s,i)=>`<li class="${i<=n?'done':''}">${s}</li>`).join('')}</ol>
+<div class="box"><h3>${['The kitchen has your order.','Your food is being cooked.',o.mode==='Pickup'?'Ready at the counter.':'On its way to your table.','Enjoy your meal.'][n]}</h3><p class="mute">${o.mode}${o.table?', table '+esc(o.table):''} · ${o.pay}</p>${o.items.map(l=>`<div class="line"><span>${l.qty} × ${l.name}</span><span>${rs(l.price*l.qty)}</span></div>`).join('')}<div class="line total"><span>Total with GST</span><span>${rs(o.total)}</span></div></div><p class="mute" style="margin-top:12px">Move this order along in the <a href="#staff">staff view</a>.</p>`},
+book:()=>{const today=iso(new Date()),now=new Date().toTimeString().slice(0,5);return `<h1>Book a table</h1><div class="two"><div><label>Date<input type="date" id="date" value="${B.date}" min="${today}" max="${iso(day(30))}"></label>
+<label>Guests<select id="guests">${[1,2,3,4,5,6].map(n=>`<option ${B.guests===n?'selected':''}>${n}</option>`).join('')}</select></label><p><b>Time</b></p><div class="row">${SLOTS.map(t=>`<button class="chip" data-act="time" data-id="${t}" aria-pressed="${B.time===t}" ${B.date===today&&t<=now?'disabled':''}>${t}</button>`).join('')}</div>
+${B.table?`<form id="bookform" class="box" style="margin-top:20px" novalidate><h3>Table ${B.table} at ${B.time}, ${nice(B.date)}</h3><label>Name<input name="name" autocomplete="name" value="${esc(who.name)}"></label><label>Mobile number<input name="phone" inputmode="numeric" maxlength="10" value="${esc(who.phone)}"></label><label>Anything we should know?<textarea name="note" rows="2"></textarea></label><p class="err" role="alert">${err}</p><button class="btn">Confirm booking</button></form>`:''}</div>
+<div>${B.time?plan(B.date,B.time,B.guests,B.table)+'<p class="mute">Lit tables are free. Dim ones are taken or too small for your group.</p>':'<div class="box">Choose a time to see which tables are free.</div>'}</div></div>`},
+booked:id=>{const b=S.bookings.find(b=>b.id===+id);if(!b)return V.me();return `<h1>Your table is booked</h1><div class="box"><h3>Table ${b.table}, ${nice(b.date)} at ${b.time}</h3><p>${b.guests} guests, booked for ${esc(b.name)}. Booking code IM${b.id}.</p>${b.note?`<p class="mute">Note: ${esc(b.note)}</p>`:''}</div><p class="row" style="margin-top:16px"><a class="btn" href="#menu">Pre-order food</a><a class="btn alt" href="#me">Manage booking</a></p>`},
+eventCards:()=>`<div class="cards">${EVENTS.map(e=>{const mine=S.rsvp[e.id]||0,left=e.seats-mine;return `<div class="box"><h3>${e.name}</h3><p class="mute">${nice(iso(day(e.off)))} at ${e.time}<br>${rs(e.price)} a seat · ${left} seats left</p>${mine?`<p><b>You have ${mine} seat${mine>1?'s':''}.</b></p>`:''}<p class="row"><button class="btn small" data-act="rsvp" data-id="${e.id}" ${mine>=4||!left?'disabled':''}>Reserve a seat</button>${mine?`<button class="btn alt small" data-act="unrsvp" data-id="${e.id}">Release seats</button>`:''}</p></div>`}).join('')}</div>`,
+events:()=>`<h1>Events in the courtyard</h1><p class="mute">Up to four seats per guest. Pay when you arrive.</p><br>${V.eventCards()}`,
+story:()=>`<div class="two"><div><h1>It started with one tree</h1><p>Imli &amp; Oak is an imagined café: a family courtyard, a tamarind tree older than the house, and oak tables set around it.</p><h2>How we cook</h2><p>Millets and vegetables from nearby farms, chutneys ground each morning, and bread baked in the wood oven.</p><h2>The courtyard</h2><p>Shade all afternoon, lamps after dark, and room for a six-seat family table.</p></div>${plan(iso(day(1)),'09:00',1,0).replace(/data-act="table"/g,'').replace(/tabindex="0"/g,'tabindex="-1"')}</div>`,
+visit:()=>`<div class="two"><div><h1>Visit us</h1><div class="line"><b>Every day</b><span>8:30 am to 11 pm</span></div><div class="line"><b>Kitchen closes</b><span>10:15 pm</span></div><div class="line"><b>Address</b><span>12 Sample Lane, Your City</span></div><div class="line"><b>Parking</b><span>Six cars, plus two-wheelers</span></div><p class="row" style="margin-top:18px"><button class="btn" data-act="demo" data-id="Calling">Call the café</button><button class="btn alt" data-act="demo" data-id="WhatsApp">WhatsApp us</button></p></div>
+<svg class="plan" viewBox="0 0 600 440" role="img" aria-label="Illustrative map"><path d="M0 130H600M0 330H600M170 0V440M430 0V440" stroke="#fff" stroke-width="34"/><circle cx="300" cy="230" r="26" fill="#A8322A"/><circle cx="300" cy="230" r="9" fill="#fff"/><text x="300" y="282">Imli &amp; Oak</text><text x="80" y="135">Sample Lane</text><text x="500" y="335">Market Road</text></svg></div>`,
+me:()=>`<h1>My visits</h1><div class="box"><h3>Chai stamp card</h3><p class="mute">${S.stamps>=8?'Your next chai is on us. Show this card at the counter.':`${8-S.stamps} more orders for a free chai.`}</p><div class="row">${Array.from({length:8},(_,i)=>`<span class="stamp ${i<S.stamps?'on':''}">${i+1}</span>`).join('')}</div></div>
+<h2>Bookings</h2>${S.bookings.length?S.bookings.map(b=>`<div class="line"><span>${nice(b.date)} ${b.time}, table ${b.table}, ${b.guests} guests<br><b>${b.status}</b></span>${b.status==='Booked'?`<button class="btn alt small" data-act="cancel" data-id="${b.id}">Cancel booking</button>`:''}</div>`).join(''):'<p>No bookings yet. <a href="#book">Book a table</a>.</p>'}
+<h2>Orders</h2>${S.orders.length?S.orders.map(o=>`<div class="line"><span>#${o.id}, ${rs(o.total)}<br><b>${o.status}</b></span><span class="row"><a class="btn alt small" href="#track/${o.id}">Track</a><button class="btn small" data-act="again" data-id="${o.id}">Order again</button></span></div>`).join(''):'<p>No orders yet. <a href="#menu">See the menu</a>.</p>'}`,
+staff:()=>`<h1>Staff view</h1><p class="mute">What the team sees. Changes show up on the guest screens.</p><h2>Kitchen orders</h2><div class="kan">${STAGES.slice(0,3).map((s,i)=>`<div class="box"><h3>${s}</h3>${S.orders.filter(o=>o.status===s).map(o=>`<div class="line"><span><b>#${o.id}</b> ${o.mode}${o.table?' T'+esc(o.table):''}<br>${o.items.map(l=>l.qty+' × '+l.name).join('<br>')}</span><button class="btn small" data-act="next" data-id="${o.id}">${['Start cooking','Mark ready','Mark collected'][i]}</button></div>`).join('')||'<p class="mute">No orders here.</p>'}</div>`).join('')}</div>
+<h2>Table bookings</h2><div class="box">${S.bookings.filter(b=>b.status==='Booked').map(b=>`<div class="line"><span>${nice(b.date)} ${b.time}, T${b.table}<br>${esc(b.name)}, ${b.guests} guests ${b.note?'· '+esc(b.note):''}</span><button class="btn small" data-act="seat" data-id="${b.id}">Seat guests</button></div>`).join('')||'<p class="mute">No upcoming bookings. Make one from the Book screen.</p>'}</div>
+<h2>Dish availability</h2><div class="row">${MENU.map(m=>`<button class="chip" data-act="stock" data-id="${m.id}" aria-pressed="${S.out.includes(m.id)}">${m.name}${S.out.includes(m.id)?': sold out':''}</button>`).join('')}</div>`
+};
+
+function render(top){
+  const [v,id]=(location.hash.slice(1)||'home').split('/');
+  const view=V[v]&&v!=='eventCards'?v:'home';
+  $('#app').innerHTML=V[view](id);
+  $('#count').textContent=S.cart.reduce((a,l)=>a+l.qty,0)||'';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+view));
+  if(top){scrollTo(0,0)}
+}
+/* dish sheet */
+function sheet(){
+  const m=D.m,drink=m.cat==='Drinks';
+  const sizes=drink?[['Regular',0],['Large',40]]:[['Single',0],['Sharing',Math.round(m.price*.6)]];
+  const adds=drink?[['Jaggery',10],['Oat milk',40]]:m.cat==='Sweets'?[['Extra cream',40],['Pistachios',60]]:[['Extra chutney',30],['Cheese',60],['Butter pav',50]];
+  const unit=m.price+sizes[D.size][1]+D.adds.reduce((a,i)=>a+adds[i][1],0);
+  D.line={id:m.id,name:m.name,price:unit,qty:D.qty,extra:[sizes[D.size][0],...D.adds.map(i=>adds[i][0]),...(drink||m.cat==='Sweets'?[]:[['Mild','Medium','Hot'][D.spice]])].join(', ')};
+  const opt=(a,v,label,on)=>`<button type="button" class="chip" data-act="${a}" data-id="${v}" aria-pressed="${on}">${label}</button>`;
+  $('#dlg').innerHTML=`<div class="row between"><h3>${m.name}</h3><button class="btn alt small" data-act="close">Close</button></div><div style="text-align:center">${art(m).replace('<svg','<svg width="140"')}</div><p>${m.desc}</p>
+<fieldset><legend>Size</legend><div class="row">${sizes.map((s,i)=>opt('size',i,s[0]+(s[1]?' +'+rs(s[1]):''),D.size===i)).join('')}</div></fieldset>
+<fieldset><legend>Add-ons</legend><div class="row">${adds.map((s,i)=>opt('add',i,s[0]+' +'+rs(s[1]),D.adds.includes(i))).join('')}</div></fieldset>
+${drink||m.cat==='Sweets'?'':`<fieldset><legend>Spice</legend><div class="row">${['Mild','Medium','Hot'].map((s,i)=>opt('spice',i,s,D.spice===i)).join('')}</div></fieldset>`}
+<div class="row between"><span class="row">${opt('dq',-1,'−',false)}<b>${D.qty}</b>${opt('dq',1,'+',false)}</span><button class="btn" data-act="addcart">Add ${rs(unit*D.qty)} to cart</button></div>`;
+}
+const addLine=l=>{const same=S.cart.find(x=>x.id===l.id&&x.extra===l.extra);same?same.qty+=l.qty:S.cart.push({...l})};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+  const a=el.dataset.act,id=el.dataset.id,n=+id;
+  if(a==='dish'){D={m:MENU.find(m=>m.id===id),size:0,adds:[],spice:1,qty:1};sheet();$('#dlg').showModal();return}
+  if(a==='close'){$('#dlg').close();return}
+  if(['size','spice','add','dq'].includes(a)){
+    if(a==='add')D.adds=D.adds.includes(n)?D.adds.filter(x=>x!==n):[...D.adds,n];
+    else if(a==='dq')D.qty=Math.min(10,Math.max(1,D.qty+n));else D[a]=n;
+    sheet();$(`#dlg [data-act="${a}"][data-id="${id}"]`).focus();return}
+  if(a==='addcart'){addLine(D.line);$('#dlg').close();toast(D.m.name+' added to cart')}
+  if(a==='cat')F.cat=id;
+  if(a==='qty'){const [i,d]=id.split(':').map(Number);S.cart[i].qty+=d;if(S.cart[i].qty<1)S.cart.splice(i,1)}
+  if(a==='time'){B.time=id;B.table=0;err=''}
+  if(a==='table'){B.table=n;err=''}
+  if(a==='rsvp'){S.rsvp[id]=(S.rsvp[id]||0)+1;toast('Seat reserved')}
+  if(a==='unrsvp'){delete S.rsvp[id];toast('Seats released')}
+  if(a==='cancel'){S.bookings.find(b=>b.id===n).status='Cancelled';toast('Booking cancelled')}
+  if(a==='seat'){S.bookings.find(b=>b.id===n).status='Seated';toast('Guests seated')}
+  if(a==='next'){const o=S.orders.find(o=>o.id===n);o.status=STAGES[STAGES.indexOf(o.status)+1]}
+  if(a==='stock')S.out=S.out.includes(id)?S.out.filter(x=>x!==id):[...S.out,id];
+  if(a==='again'){const o=S.orders.find(o=>o.id===n),ok=o.items.filter(l=>!S.out.includes(l.id));ok.forEach(addLine);save();toast(ok.length<o.items.length?'Sold-out dishes were left out':'Added to cart');location.hash='cart';return}
+  if(a==='demo'){toast(id+' is switched off in this concept');return}
+  if(a==='reset'){S=fresh();F={cat:'All',veg:false,q:''};B.time='';B.table=0;toast('Demo reset')}
+  save();render();
+});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('g[data-act]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('input',e=>{if(e.target.name in who)who[e.target.name]=e.target.value;if(e.target.id==='q'){F.q=e.target.value;$('#list').innerHTML=menuList()}});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='vegonly'){F.veg=t.checked;$('#list').innerHTML=menuList()}
+  if(t.id==='date'&&t.value&&t.value>=t.min&&t.value<=t.max){B.date=t.value;B.time='';B.table=0;render()}
+  if(t.id==='guests'){B.guests=+t.value;B.table=0;render()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+  const fail=m=>{err=m;f.querySelector('.err').textContent=m};
+  if(!d.name.trim())return fail('Enter your name.');
+  if(!/^\d{10}$/.test(d.phone))return fail('Enter a 10-digit mobile number.');
+  if(f.id==='checkout'){
+    if(d.mode==='Dine in'&&!/^[1-8]$/.test(d.table))return fail('Enter your table number, 1 to 8.');
+    const gone=S.cart.filter(l=>S.out.includes(l.id));
+    if(gone.length)return fail(gone[0].name+' has sold out. Remove it to continue.');
+    const s=subtotal(),o={id:101+S.orders.length,items:S.cart,total:s+Math.round(s*.05),mode:d.mode,table:d.mode==='Dine in'?d.table:'',pay:d.pay,status:'Received'};
+    S.orders.unshift(o);S.cart=[];S.stamps=Math.min(8,S.stamps+1);err='';save();location.hash='track/'+o.id;
+  }else{
+    if(busy(B.table,B.date,B.time))return fail('That table was just taken. Pick another.');
+    const b={id:201+S.bookings.length,date:B.date,time:B.time,table:B.table,guests:B.guests,name:d.name.trim(),note:d.note.trim(),status:'Booked'};
+    S.bookings.unshift(b);B.table=0;err='';save();location.hash='booked/'+b.id;
+  }
+});
+addEventListener('hashchange',()=>{err='';if($('#dlg').open)$('#dlg').close();render(true);$('#app').focus({preventScroll:true})});
+render();
+</script>
+</body>
+</html>
