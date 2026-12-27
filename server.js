@@ -74,7 +74,7 @@ http.createServer(async (req, res) => {
     const clip = req.method === 'GET' && url.match(/^\/videos\/([\w-]+\.mp4)$/);
     if (clip) return video(req, res, clip[1]);
     // Clearledger prototype and case study in public/
-    const work = req.method === 'GET' && url.match(/^\/(clearledger(?:-case-study)?)\/((?:screens\/)?[\w-]+\.(html|png))$/);
+    const work = req.method === 'GET' && url.match(/^\/((?:clearledger|tasklane)(?:-case-study)?)\/((?:screens\/)?[\w-]+\.(html|png))$/);
     if (work) {
       const file = path.join(__dirname, 'public', work[1], work[2]);
       if (!fs.existsSync(file)) return send(res, 404, { error: 'Not found' });
