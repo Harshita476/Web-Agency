@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Visible WebStudio</title>
+<meta name="description" content="Visible WebStudio designs and builds websites and SaaS motion animations that help your business get seen.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%20600%27%3E%3Crect%20width%3D%27600%27%20height%3D%27600%27%20rx%3D%27130%27%20fill%3D%27%232b3bff%27/%3E%3Cpath%20d%3D%27M130%20100C165%20100%20220%20200%20258%20290L298%20385Q308%20405%20328%20405T358%20385L400%20290C440%20200%20490%2095%20528%2095S570%20180%20570%20290S562%20487%20526%20487S440%20380%20400%20290L358%20188Q348%20167%20328%20167T298%20188L258%20290C220%20380%20165%20488%20130%20488S86%20400%2086%20290S96%20100%20130%20100Z%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%2744%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E">
 <meta name="claude:search" content="Website for Visible WebStudio, a web agency. A minimal centred page with a large opening statement, services, process and a big self-drawing logo, with pixel-style accents.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Pixelify+Sans&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -108,6 +110,15 @@ button.card{color:#fff}
 @media(max-width:640px){.tile .view{padding:9px 14px;font-size:13px;margin-top:8px}.tile .view.study{margin-left:6px}.tile.art.s0{background-size:auto 46%;background-position:center 20%}}
 .tile.art:not(.s0){background-size:auto 82%;background-position:right 6px center}
 @media(max-width:640px){.tile.art:not(.s0){background-size:auto 56%;background-position:center}}
+/* phones */
+@media(max-width:640px){
+  .tile:not(.s0) .psmall{padding:10px 8px}
+  .tile:not(.s0) .psmall .name{font-size:clamp(9px,2.8vw,13px);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+  .tile.art:not(.s0){background-size:auto 40%;background-position:center 46%}
+  #bud{width:28px!important;height:26px!important;opacity:.9}
+  footer{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){.tile .view.study{margin-left:0}}
 </style>
 </head>
 <body>
