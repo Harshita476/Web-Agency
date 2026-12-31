@@ -65,7 +65,8 @@ button.btn{background:transparent;cursor:pointer}button.btn:hover{background:var
 .tile.art{background-size:contain;background-position:center}
 .tile.art.s0{background-size:auto 62%;background-position:center 15%}
 .card.art{background-size:100% auto;background-position:center 30%}
-.deck .card.art.clearledger-motion{background-size:78% auto;background-position:center 23%}
+/* Show the Design artwork through a pixel-aligned cutout on the black motion card only. */
+.deck .clearledger-motion:not(.playing)::before{content:"";position:absolute;left:50%;top:42px;transform:translateX(-50%);width:192px;height:186px;background:var(--pig) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;clip-path:path("M87 36H105V39H87ZM84 39H108V42H84ZM81 42H111V51H81ZM81 51H111V54H81ZM147 51H153V54H147ZM156 51H162V54H156ZM81 54H111V60H81ZM147 54H162V60H147ZM30 60H36V63H30ZM39 60H45V63H39ZM84 60H108V63H84ZM150 60H159V63H150ZM30 63H45V66H30ZM63 63H72V66H63ZM87 63H105V66H87ZM120 63H129V66H120ZM153 63H156V66H153ZM30 66H45V69H30ZM63 66H75V69H63ZM117 66H129V69H117ZM33 69H42V72H33ZM63 69H81V72H63ZM111 69H129V72H111ZM36 72H39V75H36ZM63 72H84V75H63ZM108 72H129V75H108ZM63 75H129V87H63ZM60 87H132V93H60ZM57 93H135V96H57ZM54 96H138V120H54ZM57 120H135V123H57ZM153 120H159V123H153ZM162 120H168V123H162ZM60 123H132V129H60ZM153 123H168V129H153ZM63 129H129V132H63ZM156 129H165V132H156ZM66 132H126V135H66ZM159 132H162V135H159ZM66 135H126V141H66ZM66 141H87V150H66ZM105 141H126V150H105ZM57 150H135V153H57Z")}
 .card.art.light,.art.light .name,.art.light .go{color:#4a3f35}
 .art.light .tag,.art.light .go{border-color:#4a3f3555}
 .art.light .psmall,.art.light .pbig{color:#4a3f35}
@@ -183,7 +184,7 @@ const PROJECTS={
     {name:'YouTube Animation',link:'',image:ART.youtube,art:'#000000',video:'/videos/youtube-motion.mp4'},
     {name:'Relay Animation',link:'',image:ART.relay,art:'#000000',video:'/videos/relay-motion.mp4'},
     {name:'Tandem Animation',link:'',image:ART.tandem,art:'#000000',video:'/videos/tandem-motion.mp4'},
-    {name:'Clearledger Animation',link:'',image:ART.clearledger,art:'#ffe3ec',light:true,video:'/videos/clearledger-motion.mp4'},
+    {name:'Clearledger Animation',link:'',image:ART.clearledger,art:'#000000',video:'/videos/clearledger-motion.mp4'},
     ...blank('Motion',9).slice(7)
   ]
 };
@@ -226,7 +227,7 @@ document.querySelectorAll('.show').forEach(box=>{
 const deck=document.querySelector('.deck'),list=PROJECTS.motion,n=list.length,half=Math.floor(n/2);
 let active=0,startX=null,swiped=false,last=0;
 const cards=list.map((p,i)=>{
-  const c=el('button','card');c.type='button';paint(c,p);if(p.image===ART.clearledger)c.classList.add('clearledger-motion');
+  const c=el('button','card');c.type='button';paint(c,p);if(p.image===ART.clearledger){c.classList.add('clearledger-motion');c.style.setProperty('--pig',c.style.backgroundImage);c.style.backgroundImage='none'}
   const row=el('span','row');row.append(el('span','',two(i+1)),el('span','tag','Animation'));
   const info=el('span','info');info.append(el('span','name',p.name),el('span','note',p.video||p.link?'':'Coming soon'),el('span','go','Watch animation ▶'));
   c.append(row,info);
