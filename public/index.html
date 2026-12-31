@@ -123,7 +123,11 @@ button.card{color:#fff}
 .about img{display:block;width:100%;height:auto;object-fit:contain}
 .about h2{margin-bottom:16px}.about p{color:var(--mute);margin-bottom:14px}.about p.big{color:var(--ink);font:700 20px/1.35 'Plus Jakarta Sans',sans-serif}
 @media(max-width:700px){.about{grid-template-columns:1fr;gap:40px}}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:transparent;justify-content:space-between;align-items:center;gap:clamp(32px,8vw,120px);padding:18px 0;margin-inline:clamp(-64px,calc((880px - 100vw)/2 + 24px),0px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;isolation:isolate;background:var(--bg);justify-content:space-between;align-items:center;gap:clamp(32px,8vw,120px);padding:18px 0;margin-inline:clamp(-64px,calc((880px - 100vw)/2 + 24px),0px)}
+/* Opaque full-bleed backing hides scrolling content without a visible nav box. */
+header::before{content:"";position:absolute;top:calc(0px - env(safe-area-inset-top,0px));bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--bg);z-index:-1;pointer-events:none}
+header .logo{display:block;flex:none}
+header .logo path{stroke-dasharray:1;animation:draw .8s 0s ease-out both}
 header>a{flex:none;display:flex;align-items:center}
 nav{display:flex;align-items:center;gap:clamp(18px,2vw,28px);overflow-x:auto;white-space:nowrap;font:500 14px 'Plus Jakarta Sans',system-ui,sans-serif;padding:6px 3px;scrollbar-width:none;min-width:0;background:transparent}
 nav a{display:grid;place-items:center;flex:none;font-size-adjust:cap-height .74}
@@ -134,7 +138,32 @@ nav a:hover span,nav a:focus-visible span{visibility:hidden}
 nav a:hover::after,nav a:focus-visible::after{visibility:visible;animation:nav-pop .32s ease-out both}
 @keyframes nav-pop{0%{transform:scale(1)}40%{transform:scale(1.10) translateY(-1px)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){nav a:hover::after,nav a:focus-visible::after{animation:none}}
-@media(max-width:700px){header{gap:24px;margin-inline:0;padding:14px 0}nav{gap:18px;font-size:13px}}
+/* Mobile navigation: clean, unboxed header with an accessible expandable menu. */
+.menu-toggle{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:10px;color:var(--ink)}
+.menu-toggle .menu-lines{display:flex;width:23px;flex-direction:column;gap:6px}
+.menu-toggle .menu-lines span{display:block;width:100%;height:2px;background:currentColor;border-radius:1px;transition:transform .2s ease}
+header[data-menu-open] .menu-lines span:first-child{transform:translateY(4px) rotate(45deg)}
+header[data-menu-open] .menu-lines span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media(max-width:960px){
+  header{margin-inline:-24px;padding:10px 24px;gap:16px;flex-wrap:wrap;background:var(--bg)}
+  header>a{min-height:44px}
+  header nav{width:100%;flex-basis:100%;flex-wrap:wrap;justify-content:center;gap:12px 20px;overflow:visible;padding:10px 0}
+  header[data-menu-ready] .menu-toggle{display:inline-flex}
+  header[data-menu-ready] nav{display:none;position:absolute;top:100%;left:0;right:0;width:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);font-size:16px}
+  header[data-menu-ready][data-menu-open] nav{display:flex}
+  header[data-menu-ready] nav a{min-height:48px;justify-content:start;align-content:center}
+  header[data-menu-ready] nav a span,header[data-menu-ready] nav a::after{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){.menu-toggle .menu-lines span{transition:none}}
+/* Footer social links are monochrome, with no surrounding boxes. */
+.social-links{display:flex;align-items:center;justify-content:center;gap:16px;margin:36px auto 0}
+.social-links a{display:grid;place-items:center;width:44px;height:44px;color:var(--ink);transition:color .2s}
+.social-links a:hover,.social-links a:focus-visible{color:var(--blue)}
+.social-links svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-links svg path{stroke-dasharray:none;animation:none}
+.social-links .x-icon{fill:currentColor;stroke:none}
+.social-links+small{margin-top:26px}
+
 section,footer{scroll-margin-top:0}
 h2{scroll-margin-top:90px}
 </style>
@@ -152,7 +181,7 @@ h2{scroll-margin-top:90px}
 <div class="m l px v" style="top:88%">to be continued</div>
 </aside>
 <div class="wrap">
-<header><a href="#top" aria-label="Visible WebStudio home"><svg class="logo" width="46" viewBox="60 70 540 445" aria-hidden="true"></svg></a><nav aria-label="Sections"><a href="#services" data-label="Services" aria-label="Services"><span>Services</span></a><a href="#web-design" data-label="Design" aria-label="Design"><span>Design</span></a><a href="#web-development" data-label="Development" aria-label="Development"><span>Development</span></a><a href="#motion" data-label="Motion" aria-label="Motion"><span>Motion</span></a><a href="#about" data-label="About" aria-label="About"><span>About</span></a><a href="#process" data-label="How we work" aria-label="How we work"><span>How we work</span></a><a href="#contact" data-label="Contact" aria-label="Contact"><span>Contact</span></a></nav></header>
+<header><a href="#top" aria-label="Visible WebStudio home"><svg class="logo" width="46" height="38" viewBox="60 70 540 445" aria-hidden="true"><path pathLength="1" d="M130 100C165 100 220 200 258 290L298 385Q308 405 328 405T358 385L400 290C440 200 490 95 528 95S570 180 570 290S562 487 526 487S440 380 400 290L358 188Q348 167 328 167T298 188L258 290C220 380 165 488 130 488S86 400 86 290S96 100 130 100Z"/></svg></a><button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span></span></button><nav id="primary-navigation" aria-label="Sections"><a href="#services" data-label="Services" aria-label="Services"><span>Services</span></a><a href="#web-design" data-label="Design" aria-label="Design"><span>Design</span></a><a href="#web-development" data-label="Development" aria-label="Development"><span>Development</span></a><a href="#motion" data-label="Motion" aria-label="Motion"><span>Motion</span></a><a href="#about" data-label="About" aria-label="About"><span>About</span></a><a href="#process" data-label="How we work" aria-label="How we work"><span>How we work</span></a><a href="#contact" data-label="Contact" aria-label="Contact"><span>Contact</span></a></nav></header>
 <main>
 <section class="intro" id="top"><h1><span style="--d:0.20s">We</span> <span style="--d:0.32s">make</span> <span style="--d:0.44s">websites</span> <span style="--d:0.56s">that</span> <span style="--d:0.68s">get</span> <span style="--d:0.80s">you</span> <span style="--d:0.92s">seen.</span> </h1><p class="sub">Web design, web development and SaaS motion animation.</p><a class="btn sub" href="#contact">Start a project</a></section>
 <section class="rv" id="services"><h2 class="px">What we make</h2><details name="s"><summary>Web design</summary><p>Layouts and interaction shaped around your content, on every screen.</p></details><details name="s"><summary>Web development</summary><p>Fast, accessible builds your team can update on its own.</p></details><details name="s"><summary>SaaS motion animation</summary><p>Product animations and interface motion that show how your software works.</p></details></section>
@@ -181,6 +210,11 @@ h2{scroll-margin-top:90px}
 <button class="btn">Send enquiry</button>
 <p id="st" role="status"></p>
 </form>
+<div class="social-links" aria-label="Contact and social media">
+<a href="mailto:visiiblewebstudio@gmail.com" aria-label="Email Visible WebStudio" title="Email: visiiblewebstudio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg></a>
+<a href="https://www.instagram.com/visible.webstudio/" target="_blank" rel="noopener noreferrer" aria-label="Visible WebStudio on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.7" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a href="https://x.com/visible_studiio" target="_blank" rel="noopener noreferrer" aria-label="Visible WebStudio on X" title="X"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.9 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.5L17.8 20Z"/></svg></a>
+</div>
 <small>© 2026 Visible WebStudio <a class="px" href="#top">Press start</a></small>
 </footer>
 </div>
@@ -357,7 +391,7 @@ document.fonts.ready.then(placeNotes);placeNotes();
 </script>
 <script>
 const P='M130 100C165 100 220 200 258 290L298 385Q308 405 328 405T358 385L400 290C440 200 490 95 528 95S570 180 570 290S562 487 526 487S440 380 400 290L358 188Q348 167 328 167T298 188L258 290C220 380 165 488 130 488S86 400 86 290S96 100 130 100Z';
-document.querySelectorAll('.logo').forEach(s=>s.innerHTML='<path pathLength="1" d="'+P+'"/>');
+document.querySelectorAll('.logo').forEach(s=>{if(!s.querySelector('path'))s.innerHTML='<path pathLength="1" d="'+P+'"/>'});
 if('IntersectionObserver'in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('svg path').forEach(p=>{p.style.animation='none';p.getBoundingClientRect();p.style.animation=''});o.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>o.observe(e))}
 </script>
 <canvas id="bud" width="11" height="10" aria-hidden="true" style="position:fixed;left:0;top:0;width:44px;height:40px;image-rendering:pixelated;pointer-events:none;z-index:20"></canvas>
@@ -385,6 +419,28 @@ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disa
 try{const r=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
 const d=await r.json();if(!r.ok)throw new Error(d.error);f.reset();st.textContent='Enquiry sent. We’ll reply by email.'}
 catch(x){st.textContent=x.message||'Could not send. Please try again.'}b.disabled=false};
+</script>
+<script>
+(function(){
+  const header=document.querySelector('header');
+  const toggle=header.querySelector('.menu-toggle');
+  const nav=header.querySelector('#primary-navigation');
+  const mobile=window.matchMedia('(max-width:960px)');
+  const setOpen=(open,returnFocus=false)=>{
+    header.toggleAttribute('data-menu-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+    if(returnFocus) toggle.focus();
+  };
+  header.setAttribute('data-menu-ready','');
+  toggle.addEventListener('click',()=>setOpen(!header.hasAttribute('data-menu-open')));
+  nav.addEventListener('click',event=>{if(event.target.closest('a')&&mobile.matches)setOpen(false)});
+  header.querySelector(':scope > a').addEventListener('click',()=>setOpen(false));
+  document.addEventListener('click',event=>{if(!header.contains(event.target)&&header.hasAttribute('data-menu-open'))setOpen(false)});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&header.hasAttribute('data-menu-open'))setOpen(false,true)});
+  if(mobile.addEventListener)mobile.addEventListener('change',()=>setOpen(false));
+  else mobile.addListener(()=>setOpen(false));
+})();
 </script>
 </body>
 </html>
