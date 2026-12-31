@@ -65,6 +65,7 @@ button.btn{background:transparent;cursor:pointer}button.btn:hover{background:var
 .tile.art{background-size:contain;background-position:center}
 .tile.art.s0{background-size:auto 62%;background-position:center 15%}
 .card.art{background-size:100% auto;background-position:center 30%}
+.deck .card.art.clearledger-motion{background-size:78% auto;background-position:center 23%}
 .card.art.light,.art.light .name,.art.light .go{color:#4a3f35}
 .art.light .tag,.art.light .go{border-color:#4a3f3555}
 .art.light .psmall,.art.light .pbig{color:#4a3f35}
@@ -182,7 +183,8 @@ const PROJECTS={
     {name:'YouTube Animation',link:'',image:ART.youtube,art:'#000000',video:'/videos/youtube-motion.mp4'},
     {name:'Relay Animation',link:'',image:ART.relay,art:'#000000',video:'/videos/relay-motion.mp4'},
     {name:'Tandem Animation',link:'',image:ART.tandem,art:'#000000',video:'/videos/tandem-motion.mp4'},
-    ...blank('Motion',9).slice(6)
+    {name:'Clearledger Animation',link:'',image:ART.clearledger,art:'#ffe3ec',light:true,video:'/videos/clearledger-motion.mp4'},
+    ...blank('Motion',9).slice(7)
   ]
 };
 (()=>{
@@ -224,7 +226,7 @@ document.querySelectorAll('.show').forEach(box=>{
 const deck=document.querySelector('.deck'),list=PROJECTS.motion,n=list.length,half=Math.floor(n/2);
 let active=0,startX=null,swiped=false,last=0;
 const cards=list.map((p,i)=>{
-  const c=el('button','card');c.type='button';paint(c,p);
+  const c=el('button','card');c.type='button';paint(c,p);if(p.image===ART.clearledger)c.classList.add('clearledger-motion');
   const row=el('span','row');row.append(el('span','',two(i+1)),el('span','tag','Animation'));
   const info=el('span','info');info.append(el('span','name',p.name),el('span','note',p.video||p.link?'':'Coming soon'),el('span','go','Watch animation ▶'));
   c.append(row,info);
