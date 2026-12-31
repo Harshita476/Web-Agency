@@ -10,3 +10,8 @@ alter table cafe_orders enable row level security;
 alter table cafe_seats enable row level security;
 alter table cafe_soldout enable row level security;
 grant all on cafe_bookings, cafe_orders, cafe_seats, cafe_soldout to service_role;
+
+-- Studio contact form enquiries
+create table if not exists enquiries(id bigint generated always as identity primary key, name text, email text, service text, message text, created timestamptz not null default now());
+alter table enquiries enable row level security;
+grant all on enquiries to service_role;

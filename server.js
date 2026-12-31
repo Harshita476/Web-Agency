@@ -13,6 +13,26 @@ db.exec(`CREATE TABLE IF NOT EXISTS enquiries(id INTEGER PRIMARY KEY, name TEXT,
 
 const cafeApi = require('./cafe')(db);
 
+// Enquiries use Supabase when SUPABASE_URL and SUPABASE_KEY are set, otherwise the local file (wiped on Render's free plan).
+const { SUPABASE_URL, SUPABASE_KEY } = process.env;
+async function cloud(method, query, body) {
+  const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
+  if (SUPABASE_KEY.startsWith('eyJ')) headers.Authorization = 'Bearer ' + SUPABASE_KEY; // older service_role keys
+  const r = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/enquiries${query}`,
+    { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`Supabase ${r.status}: ${await r.text()}`);
+  return method === 'GET' ? r.json() : null;
+}
+const enquiries = SUPABASE_URL && SUPABASE_KEY ? {
+  add: row => cloud('POST', '', row),
+  list: async () => (await cloud('GET', '?select=*&order=id.desc')).map(r => ({ ...r, created: String(r.created).slice(0, 19).replace('T', ' ') })),
+  remove: id => cloud('DELETE', '?id=eq.' + id),
+} : {
+  add: r => db.prepare('INSERT INTO enquiries(name,email,service,message) VALUES(?,?,?,?)').run(r.name, r.email, r.service, r.message),
+  list: () => db.prepare('SELECT * FROM enquiries ORDER BY id DESC').all(),
+  remove: id => db.prepare('DELETE FROM enquiries WHERE id=?').run(id),
+};
+
 const send = (res, code, body, type = 'application/json') => {
   res.writeHead(code, { 'Content-Type': type + '; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
@@ -50,9 +70,11 @@ const hits = new Map();
 setInterval(() => hits.clear(), 10 * 60 * 1000).unref();
 
 async function create(req, res) {
-  const ip = req.socket.remoteAddress;
+  // Behind Render's proxy the socket address is the proxy, so read the visitor's address from the headers.
+  const ip = req.headers['cf-connecting-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress;
   hits.set(ip, (hits.get(ip) || 0) + 1);
-  if (hits.get(ip) > 20) return send(res, 429, { error: 'Too many messages. Try again in 10 minutes.' });
+  hits.set('all', (hits.get('all') || 0) + 1); // headers can be faked, so cap the total too
+  if (hits.get(ip) > 5 || hits.get('all') > 200) return send(res, 429, { error: 'Too many messages. Try again in 10 minutes.' });
   if (!(req.headers['content-type'] || '').startsWith('application/json')) return send(res, 415, { error: 'Send JSON.' });
   let raw = '';
   for await (const chunk of req) {
@@ -65,7 +87,7 @@ async function create(req, res) {
   const name = get('name', 80), email = get('email', 120), service = get('service', 40), message = get('message', 2000);
   if (get('website', 10)) return send(res, 201, { ok: true }); // spam trap
   if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) return send(res, 400, { error: 'Add your name, a valid email and a message.' });
-  db.prepare('INSERT INTO enquiries(name,email,service,message) VALUES(?,?,?,?)').run(name, email, service, message);
+  await enquiries.add({ name, email, service, message });
   send(res, 201, { ok: true });
 }
 
@@ -92,10 +114,10 @@ http.createServer(async (req, res) => {
       }
       if (req.method === 'GET' && url === '/admin') return page(res, 'admin.html');
       if (req.method === 'GET' && url === '/api/enquiries')
-        return send(res, 200, db.prepare('SELECT * FROM enquiries ORDER BY id DESC').all());
+        return send(res, 200, await enquiries.list());
       const m = url.match(/^\/api\/enquiries\/(\d+)$/);
       if (req.method === 'DELETE' && m && req.headers['x-admin'] === '1') {
-        db.prepare('DELETE FROM enquiries WHERE id=?').run(Number(m[1]));
+        await enquiries.remove(Number(m[1]));
         return send(res, 200, { ok: true });
       }
     }
