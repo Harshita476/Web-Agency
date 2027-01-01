@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('menu-js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Visible WebStudio</title>
 <meta name="description" content="Visible WebStudio designs and builds websites and SaaS motion animations that help your business get seen.">
@@ -148,11 +149,11 @@ header[data-menu-open] .menu-lines span:last-child{transform:translateY(-4px) ro
   header{margin-inline:-24px;padding:10px 24px;gap:16px;flex-wrap:wrap;background:var(--bg)}
   header>a{min-height:44px}
   header nav{width:100%;flex-basis:100%;flex-wrap:wrap;justify-content:center;gap:12px 20px;overflow:visible;padding:10px 0}
-  header[data-menu-ready] .menu-toggle{display:inline-flex}
-  header[data-menu-ready] nav{display:none;position:absolute;top:100%;left:0;right:0;width:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);font-size:16px}
-  header[data-menu-ready][data-menu-open] nav{display:flex}
-  header[data-menu-ready] nav a{min-height:48px;justify-content:start;align-content:center}
-  header[data-menu-ready] nav a span,header[data-menu-ready] nav a::after{justify-self:start}
+  .menu-js header .menu-toggle{display:inline-flex}
+  .menu-js header nav{display:none;position:absolute;top:100%;left:0;right:0;width:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);font-size:16px}
+  .menu-js header[data-menu-open] nav{display:flex}
+  .menu-js header nav a{min-height:48px;justify-content:start;align-content:center}
+  .menu-js header nav a span,.menu-js header nav a::after{justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){.menu-toggle .menu-lines span{transition:none}}
 /* Footer social links are monochrome, with no surrounding boxes. */
