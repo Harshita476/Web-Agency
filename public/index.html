@@ -179,6 +179,14 @@ form .dd input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
 form .dd span{display:block;padding:10px 12px;border-radius:8px}
 form .dd label:hover span,form .dd input:focus-visible+span{background:#2b3bff1a;color:var(--blue)}
 form .dd input:checked+span{background:var(--blue);color:#fff}
+.fbar{display:grid;grid-template-columns:1.2fr .8fr 1.3fr;gap:32px;margin-top:80px;padding-top:40px;border-top:1px solid var(--ink);text-align:left}
+.fbar b{display:block;margin-bottom:10px;font:700 17px 'Plus Jakarta Sans',sans-serif}.fbar p{color:var(--mute)}
+footer .fnav{display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow:visible;padding:0}
+.fbar .mail{display:inline-block;overflow-wrap:anywhere;padding:4px 0;border-bottom:2px solid var(--blue)}
+.fbar a:hover{color:var(--blue)}
+.fbar .social-links{justify-content:flex-start;gap:4px;margin:12px 0 0 -10px}
+footer .fbar+small{margin-top:40px}
+@media(max-width:700px){.fbar{grid-template-columns:1fr;text-align:center;gap:32px}footer .fnav{align-items:center}.fbar .social-links{justify-content:center;margin-left:0}}
 </style>
 </head>
 <body>
@@ -223,12 +231,16 @@ form .dd input:checked+span{background:var(--blue);color:#fff}
 <button class="btn">Send enquiry</button>
 <p id="st" role="status"></p>
 </form>
-<div class="social-links" aria-label="Contact and social media">
+<div class="fbar">
+<div><b>Visible WebStudio</b><p>Websites that get you seen.</p></div>
+<nav class="fnav" aria-label="Footer"><a href="#services">Services</a><a href="#about">About us</a><a href="#process">How we work</a><a href="#web-design">Our work</a></nav>
+<div><b>Say hello</b><a class="mail" href="mailto:visiiblewebstudio@gmail.com">visiiblewebstudio@gmail.com</a><div class="social-links" aria-label="Contact and social media">
 <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=visiiblewebstudio@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Visible WebStudio" title="Email: visiiblewebstudio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg></a>
-<a href="https://www.instagram.com/visible_webstudio/" target="_blank" rel="noopener noreferrer" aria-label="Visible WebStudio on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.7" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a href="https://www.instagram.com/visible.webstudio/" target="_blank" rel="noopener noreferrer" aria-label="Visible WebStudio on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.7" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
 <a href="https://x.com/visible_studiio" target="_blank" rel="noopener noreferrer" aria-label="Visible WebStudio on X" title="X"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.9 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.5L17.8 20Z"/></svg></a>
+</div></div>
 </div>
-<small>© 2026 Visible WebStudio <a class="px" href="#top">Press start</a></small>
+<small>© 2026–2027 Visible WebStudio <a class="px" href="#top">Press start</a></small>
 </footer>
 </div>
 <script>
