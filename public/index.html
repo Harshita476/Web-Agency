@@ -167,6 +167,18 @@ header[data-menu-open] .menu-lines span:last-child{transform:translateY(-4px) ro
 
 section,footer{scroll-margin-top:0}
 h2{scroll-margin-top:90px}
+form .dd{position:relative;margin:0;padding:0;border:0;text-align:left}
+form .dd summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;cursor:pointer;margin:0;padding:11px 20px 11px 14px;border:1px solid var(--mute);border-radius:12px;background:var(--bg);font:inherit;color:var(--ink)}
+form .dd summary::-webkit-details-marker{display:none}
+form .dd summary::before{content:none}
+form .dd summary::after{content:"";flex:none;width:8px;height:8px;margin:0;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+form .dd[open] summary::after{transform:translateY(2px) rotate(225deg)}
+form .dd>div{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);padding:6px;border:1px solid var(--ink);border-radius:12px;background:var(--bg);box-shadow:0 14px 34px #0002}
+form .dd label{display:block;position:relative;cursor:pointer}
+form .dd input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+form .dd span{display:block;padding:10px 12px;border-radius:8px}
+form .dd label:hover span,form .dd input:focus-visible+span{background:#2b3bff1a;color:var(--blue)}
+form .dd input:checked+span{background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -205,7 +217,7 @@ h2{scroll-margin-top:90px}
 <form id="f">
 <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="80">
 <input name="email" type="email" placeholder="Email" aria-label="Email" required maxlength="120">
-<select name="service" aria-label="Service"><option>Web design</option><option>Web development</option><option>SaaS motion animation</option></select>
+<details class="dd"><summary>Choose a service</summary><div role="radiogroup" aria-label="Service"><label><input type="radio" name="service" value="Web design"><span>Web design</span></label><label><input type="radio" name="service" value="Web development"><span>Web development</span></label><label><input type="radio" name="service" value="SaaS motion animation"><span>SaaS motion animation</span></label><label><input type="radio" name="service" value="Not sure yet"><span>Not sure yet</span></label></div></details>
 <textarea name="message" rows="4" placeholder="Tell us about your project" aria-label="Message" required maxlength="2000"></textarea>
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 <button class="btn">Send enquiry</button>
@@ -442,6 +454,15 @@ catch(x){st.textContent=x.message||'Could not send. Please try again.'}b.disable
   if(mobile.addEventListener)mobile.addEventListener('change',()=>setOpen(false));
   else mobile.addListener(()=>setOpen(false));
 })();
+</script>
+<script>
+(()=>{const f=document.getElementById('f'),d=f.querySelector('.dd'),t=d.querySelector('summary'),pick=()=>{const c=d.querySelector('input:checked');t.textContent=c?c.value:'Choose a service'};
+d.addEventListener('change',pick);
+d.addEventListener('click',e=>{if(e.target.matches('input')&&e.detail){d.open=false}});
+d.addEventListener('keydown',e=>{if(e.key==='Escape'||(e.key==='Enter'&&e.target.matches('input'))){e.preventDefault();const c=e.target;if(e.key==='Enter'){c.checked=true;pick()}d.open=false;t.focus()}});
+document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
+f.addEventListener('reset',()=>setTimeout(pick));
+f.addEventListener('submit',e=>{if(!d.querySelector('input:checked')){e.preventDefault();e.stopImmediatePropagation();d.open=true;d.querySelector('input').focus()}},true);})();
 </script>
 </body>
 </html>
